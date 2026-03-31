@@ -1399,6 +1399,10 @@ function App() {
     catch (e) { console.warn("Could not save essays:", e); }
   }, [essays]);
   const [gameState, setGameState] = useState({ mode: "menu", score: 0, streak: 0, current: null, answered: null, total: 0, correct: 0 });
+  const [builderStudy, setBuilderStudy] = useState(null);
+  const [builderSearch, setBuilderSearch] = useState("");
+  const [builderAnswers, setBuilderAnswers] = useState({});
+  const [builderRevealed, setBuilderRevealed] = useState({});
   const [rmTab, setRmTab] = useState("quantitative");
   const [searchTerm, setSearchTerm] = useState("");
   const [filterTopic, setFilterTopic] = useState("all");
@@ -1432,7 +1436,17 @@ function App() {
 
   const startGame = (mode) => {
     if (mode === "flashcards") { initFlashcards(); setGameState({ mode: "flashcards", score: 0, streak: 0, current: null, answered: null, total: 0, correct: 0 }); return; }
+    if (mode === "builder") {
+      setBuilderStudy(null); setBuilderSearch(""); setBuilderAnswers({}); setBuilderRevealed({});
+      setGameState({ mode: "builder", score: 0, streak: 0, current: null, answered: null, total: 0, correct: 0 }); return;
+    }
     setGameState({ mode, score: 0, streak: 0, current: generateQuestion(mode), answered: null, total: 0, correct: 0 });
+  };
+
+  const loadBuilderStudy = (study) => {
+    setBuilderStudy(study);
+    setBuilderAnswers({});
+    setBuilderRevealed({});
   };
 
   const handleAnswer = (choice) => {
@@ -1697,6 +1711,7 @@ function App() {
                     { title: "📖 Content Quiz", desc: "Test your syllabus content knowledge", mode: "content", color: T.teal },
                     { title: "📝 Definitions", desc: "Match key terms to their definitions", mode: "definitions", color: T.amber },
                     { title: "🃏 Flashcards", desc: "Flip through study cards at your own pace", mode: "flashcards", color: T.green },
+                    { title: "✍️ Write It Out", desc: "Write all 7 parts of any study from memory", mode: "builder", color: '#f59e0b' },
                   ].map(g => (
                     <div key={g.mode} onClick={() => startGame(g.mode)} style={{ width: 165, background: `linear-gradient(145deg, ${T.surface}, ${g.color}08)`, border: `1.5px solid ${g.color}30`, borderRadius: 16, padding: "22px 16px", cursor: "pointer", textAlign: "center", transition: "all 0.25s" }}
                       onMouseEnter={e => { e.currentTarget.style.borderColor = g.color; e.currentTarget.style.boxShadow = `0 6px 30px ${g.color}20`; e.currentTarget.style.transform = "translateY(-3px)"; }}
@@ -1739,6 +1754,153 @@ function App() {
                   <button disabled={flashcardIdx >= flashcardPool.length - 1} onClick={() => { setFlashcardIdx(i => i + 1); setFlashcardFlipped(false); }} style={{ padding: "10px 22px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 10, color: flashcardIdx >= flashcardPool.length - 1 ? T.textDim : T.text, cursor: flashcardIdx >= flashcardPool.length - 1 ? "default" : "pointer", fontSize: 13, fontFamily: T.body }}>Next →</button>
                 </div>
               </div>
+            ) : gameState.mode === "builder" ? (
+              (() => {
+                const PARTS = [
+                  { key: "context",    label: "Context",    icon: "🌍", color: '#5eead4' },
+                  { key: "aim",        label: "Aim",        icon: "🎯", color: '#a78bfa' },
+                  { key: "procedure",  label: "Procedure",  icon: "🔬", color: '#38bdf8' },
+                  { key: "results",    label: "Results",    icon: "📊", color: '#fbbf24' },
+                  { key: "conclusion", label: "Conclusion", icon: "💡", color: '#fb7185' },
+                  { key: "strengths",  label: "Strengths",  icon: "✅", color: '#4ade80' },
+                  { key: "weaknesses", label: "Weaknesses", icon: "⚠️", color: '#f97066' },
+                ];
+                const filteredBuilder = allStudies.filter(s =>
+                  !builderSearch || s.name.toLowerCase().includes(builderSearch.toLowerCase()) || s.topic.toLowerCase().includes(builderSearch.toLowerCase())
+                );
+                const revealedCount = Object.keys(builderRevealed).length;
+                const allRevealedDone = builderStudy && revealedCount === PARTS.length;
+                const studyApproach = Object.keys(studies).find(k => studies[k].some(x => x.id === builderStudy?.id));
+                const accentColor = topicAccents[studyApproach] || T.teal;
+
+                if (!builderStudy) {
+                  return (
+                    <div style={{ maxWidth: 700, margin: "0 auto" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 28 }}>
+                        <div>
+                          <h2 style={{ margin: "0 0 4px", fontSize: 26, fontFamily: T.heading, color: '#f59e0b' }}>✍️ Write It Out</h2>
+                          <p style={{ margin: 0, fontSize: 12.5, color: T.textMuted }}>Pick any study — write all 7 parts from memory, then reveal to check yourself</p>
+                        </div>
+                        <button onClick={() => setGameState(g => ({ ...g, mode: "menu" }))} style={{ padding: "8px 16px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, color: T.textMuted, cursor: "pointer", fontSize: 12, fontFamily: T.body }}>← Menu</button>
+                      </div>
+                      <button
+                        onClick={() => loadBuilderStudy(allStudies[Math.floor(Math.random() * allStudies.length)])}
+                        style={{ width: "100%", padding: "20px 24px", marginBottom: 24, background: "linear-gradient(135deg, #f59e0b14, #f59e0b06)", border: "2px dashed #f59e0b55", borderRadius: 16, color: '#f59e0b', cursor: "pointer", fontSize: 16, fontWeight: 700, fontFamily: T.body, letterSpacing: 0.3, transition: "all 0.2s" }}
+                        onMouseEnter={e => { e.currentTarget.style.background = '#f59e0b14'; e.currentTarget.style.borderColor = '#f59e0b'; }}
+                        onMouseLeave={e => { e.currentTarget.style.background = "linear-gradient(135deg, #f59e0b14, #f59e0b06)"; e.currentTarget.style.borderColor = '#f59e0b55'; }}>
+                        🎲 &nbsp; Random Study &nbsp;—&nbsp; all {allStudies.length} studies
+                      </button>
+                      <div style={{ fontSize: 11, fontWeight: 700, color: T.textDim, textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 12, textAlign: "center" }}>— or pick a specific study —</div>
+                      <input
+                        placeholder="🔍  Search by name or topic…"
+                        value={builderSearch}
+                        onChange={e => setBuilderSearch(e.target.value)}
+                        style={{ width: "100%", padding: "11px 14px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 10, color: T.text, fontSize: 13, fontFamily: T.body, outline: "none", boxSizing: "border-box", marginBottom: 12 }}
+                      />
+                      <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 420, overflowY: "auto", paddingRight: 2 }}>
+                        {(builderSearch ? filteredBuilder : allStudies).map(s => {
+                          const ap = Object.keys(studies).find(k => studies[k].some(x => x.id === s.id));
+                          const ac = topicAccents[ap] || T.teal;
+                          return (
+                            <div key={s.id} onClick={() => loadBuilderStudy(s)}
+                              style={{ padding: "11px 16px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 10, cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, transition: "all 0.15s" }}
+                              onMouseEnter={e => { e.currentTarget.style.borderColor = '#f59e0b50'; e.currentTarget.style.background = '#f59e0b07'; }}
+                              onMouseLeave={e => { e.currentTarget.style.borderColor = T.border; e.currentTarget.style.background = T.surface; }}>
+                              <div style={{ flex: 1, minWidth: 0 }}>
+                                <span style={{ fontSize: 10, color: ac, fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.8, marginRight: 8 }}>{s.topic}</span>
+                                <span style={{ fontSize: 13, color: T.text }}>{s.name}</span>
+                              </div>
+                              <span style={{ fontSize: 16, color: T.textDim, flexShrink: 0 }}>→</span>
+                            </div>
+                          );
+                        })}
+                        {builderSearch && filteredBuilder.length === 0 && (
+                          <div style={{ textAlign: "center", color: T.textDim, padding: "30px 0", fontSize: 13 }}>No studies found.</div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div style={{ maxWidth: 760, margin: "0 auto" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6, gap: 12, flexWrap: "wrap" }}>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ fontSize: 10, fontWeight: 700, color: '#f59e0b', textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 5 }}>Write It Out</div>
+                        <h2 style={{ margin: "0 0 6px", fontSize: 19, fontFamily: T.heading, color: T.text, lineHeight: 1.35 }}>{builderStudy.name}</h2>
+                        <span style={{ fontSize: 10, fontWeight: 700, background: `${accentColor}18`, color: accentColor, padding: "2px 8px", borderRadius: 4, textTransform: "uppercase", letterSpacing: 0.8 }}>{builderStudy.topic}</span>
+                      </div>
+                      <div style={{ display: "flex", gap: 8, flexShrink: 0, flexWrap: "wrap" }}>
+                        <button onClick={() => loadBuilderStudy(allStudies[Math.floor(Math.random() * allStudies.length)])} style={{ padding: "7px 14px", background: T.surface, border: "1px solid #f59e0b40", borderRadius: 8, color: '#f59e0b', cursor: "pointer", fontSize: 12, fontFamily: T.body, fontWeight: 600 }}>🎲 Random</button>
+                        <button onClick={() => setBuilderStudy(null)} style={{ padding: "7px 14px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, color: T.textMuted, cursor: "pointer", fontSize: 12, fontFamily: T.body }}>← Search</button>
+                        <button onClick={() => setGameState(g => ({ ...g, mode: "menu" }))} style={{ padding: "7px 14px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, color: T.textMuted, cursor: "pointer", fontSize: 12, fontFamily: T.body }}>Menu</button>
+                      </div>
+                    </div>
+                    <div style={{ height: 3, background: T.border, borderRadius: 4, margin: "14px 0 8px", overflow: "hidden" }}>
+                      <div style={{ height: "100%", width: `${(revealedCount / PARTS.length) * 100}%`, background: "linear-gradient(90deg, #f59e0b, #fb7185)", borderRadius: 4, transition: "width 0.4s ease" }} />
+                    </div>
+                    <div style={{ fontSize: 12, color: T.textDim, marginBottom: 20, textAlign: "right" }}>{revealedCount}/{PARTS.length} revealed</div>
+                    <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
+                      {PARTS.map(({ key, label, icon, color }) => {
+                        const isRevealed = !!builderRevealed[key];
+                        const raw = builderStudy[key];
+                        const modelAnswer = Array.isArray(raw) ? raw.map((s, i) => `${i + 1}. ${s}`).join("\n") : (raw || "");
+                        return (
+                          <div key={key} style={{ background: isRevealed ? `${color}07` : T.surface, border: `1px solid ${isRevealed ? color + '30' : T.border}`, borderRadius: 13, overflow: "hidden", transition: "background 0.3s, border-color 0.3s" }}>
+                            <div style={{ padding: "11px 16px 0", display: "flex", alignItems: "center", gap: 7 }}>
+                              <span style={{ fontSize: 14 }}>{icon}</span>
+                              <span style={{ fontSize: 11, fontWeight: 700, color, textTransform: "uppercase", letterSpacing: 1.1, fontFamily: T.body }}>{label}</span>
+                              {isRevealed && <span style={{ marginLeft: "auto", fontSize: 10, color, opacity: 0.6, fontWeight: 600 }}>✓ revealed</span>}
+                            </div>
+                            <textarea
+                              placeholder={`Write the ${label.toLowerCase()} from memory…`}
+                              value={builderAnswers[key] || ""}
+                              onChange={e => setBuilderAnswers(a => ({ ...a, [key]: e.target.value }))}
+                              rows={key === "procedure" || key === "context" ? 4 : 3}
+                              style={{ width: "100%", padding: "9px 16px", background: "transparent", border: "none", color: T.text, fontSize: 13, fontFamily: T.body, lineHeight: 1.7, resize: "vertical", outline: "none", boxSizing: "border-box", opacity: isRevealed ? 0.45 : 1 }}
+                            />
+                            {isRevealed ? (
+                              <div style={{ margin: "2px 14px 13px", padding: "11px 14px", background: `${color}10`, borderRadius: 9, borderLeft: `3px solid ${color}` }}>
+                                <div style={{ fontSize: 10, fontWeight: 700, color, textTransform: "uppercase", letterSpacing: 1, marginBottom: 6, fontFamily: T.body }}>Model Answer</div>
+                                <p style={{ margin: 0, fontSize: 12.5, color: T.text, lineHeight: 1.8, whiteSpace: "pre-wrap", opacity: 0.9 }}>{modelAnswer}</p>
+                              </div>
+                            ) : (
+                              <div style={{ padding: "7px 16px 12px" }}>
+                                <button
+                                  onClick={() => setBuilderRevealed(r => ({ ...r, [key]: true }))}
+                                  style={{ padding: "5px 13px", background: "transparent", border: `1px solid ${color}35`, borderRadius: 6, color, cursor: "pointer", fontSize: 11, fontFamily: T.body, fontWeight: 600, letterSpacing: 0.3, transition: "all 0.15s" }}
+                                  onMouseEnter={e => { e.currentTarget.style.background = `${color}14`; e.currentTarget.style.borderColor = color; }}
+                                  onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = `${color}35`; }}>
+                                  Reveal {label} ↓
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div style={{ display: "flex", gap: 10, marginTop: 22, justifyContent: "center", flexWrap: "wrap" }}>
+                      {!allRevealedDone && (
+                        <button
+                          onClick={() => { const all = {}; PARTS.forEach(p => { all[p.key] = true; }); setBuilderRevealed(all); }}
+                          style={{ padding: "11px 22px", background: "linear-gradient(135deg, #f59e0b, #fb7185)", border: "none", borderRadius: 11, color: "#000", fontSize: 13, fontFamily: T.body, fontWeight: 700, cursor: "pointer" }}>
+                          Reveal All Remaining
+                        </button>
+                      )}
+                      <button
+                        onClick={() => loadBuilderStudy(allStudies[Math.floor(Math.random() * allStudies.length)])}
+                        style={{ padding: "11px 22px", background: `linear-gradient(135deg, ${T.purple}, ${T.pink})`, border: "none", borderRadius: 11, color: "#fff", fontSize: 13, fontFamily: T.body, fontWeight: 700, cursor: "pointer" }}>
+                        🎲 Next Random Study
+                      </button>
+                      <button
+                        onClick={() => setBuilderStudy(null)}
+                        style={{ padding: "11px 22px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 11, color: T.textMuted, fontSize: 13, fontFamily: T.body, cursor: "pointer" }}>
+                        Search Studies
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()
             ) : (
               <div style={{ maxWidth: 680, margin: "0 auto" }}>
                 <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 22, flexWrap: "wrap" }}>
