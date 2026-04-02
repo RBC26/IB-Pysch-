@@ -9,14 +9,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background: linear-gradient(140deg,#F5F4FA,#FEFEFF);color:#2E2E3A;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-::-webkit-scrollbar{width:8px}
-::-webkit-scrollbar-track{background:#ECE9F5}
-::-webkit-scrollbar-thumb{background:#BEC6DF;border-radius:999px}
+body{background: linear-gradient(140deg,#F5F4FA,#FEFEFF);color:#2E2E3A;overflow-x:hidden;-webkit-font-smoothing:antialiased;scrollbar-width:thin;scrollbar-color:#8a9cc6 #e8ebf6;}
+*{scrollbar-width:thin;scrollbar-color:#8a9cc6 #e8ebf6}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#ebf0ff;}
+::-webkit-scrollbar-thumb{background:#8a9cc6;border-radius:999px;}
+::-webkit-scrollbar-corner{background:transparent;}
 button,select,input,textarea{font-family:"Inter",system-ui,sans-serif}
 button,select,input,textarea{transition:all .18s ease-in-out;}
-button:hover,select:hover,input:hover,textarea:hover{background:#FF6F61;color:#fff;box-shadow:0 8px 20px rgba(255,111,97,.22);transform: translateY(-1px);}
-button:focus,select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(255,111,97,.35);}
+button:hover,select:hover,input:hover,textarea:hover{background:#2f6ddf;color:#fff;box-shadow:0 8px 20px rgba(47,109,223,.24);transform: translateY(-1px);}
+button:focus,select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(47,109,223,.30);}
 .modern-card{transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;}
 .modern-card:hover{transform: translateY(-3px);box-shadow:0 14px 30px rgba(30,44,80,.16);}
 .modern-tab:hover{transform: translateY(-1px);}
@@ -1373,12 +1375,15 @@ if (!document.head.querySelector('link[href*="Inter"]')) document.head.appendChi
 
 // ─────────────────────────────────────────────────────────────────────
 // THEME
+// A calm, professional blue palette for light mode and a focused warm red for dark mode
+// Accessible pairings: navy (#1E4CC0), sapphire (#2F6DDF), and soft sky (#DCE9FF) for light
+// Dark mode accent: coral (#E65A5A), blush (#FFB8CB), and berry (#3E1E2A) for depth and readability
 // ─────────────────────────────────────────────────────────────────────
 const T = {
-  bg: '#F5F4FA', surface: '#FFFFFF', surfaceHover: '#E6E0F6', border: '#D8D8E8',
-  text: '#2E2E3A', textMuted: '#6B6B7B', textDim: '#9EA2B8',
-  accent: '#FF6F61', activeTab: '#7D5FFF',
-  teal: '#3b86ff', tealDim: '#205fc8', tealBg: '#e3efff',
+  bg: '#F6F8FF', surface: '#FFFFFF', surfaceHover: '#E8F1FF', border: '#D7E3F9',
+  text: '#142642', textMuted: '#5D6C8D', textDim: '#8A9CB8',
+  accent: '#2F6DDF', activeTab: '#1E4CC0',
+  teal: '#436EF2', tealDim: '#2255D0', tealBg: '#DCE9FF',
   heading: "'Playfair Display', Georgia, serif",
   body: "'Inter', system-ui, sans-serif",
 };
@@ -1388,10 +1393,10 @@ const topicAccents = {
 };
 
 const darkT = {
-  bg: '#2E0C10', surface: '#3D111C', surfaceHover: '#4E1A27', border: '#6B2135',
-  text: '#FFD9E3', textMuted: '#FFB9C9', textDim: '#D99DB0',
-  accent: '#FF6F61', activeTab: '#FF5F55',
-  teal: '#FF7D7A', tealDim: '#D95B57', tealBg: '#4A1A27',
+  bg: '#1F1015', surface: '#2F1620', surfaceHover: '#3E1E2A', border: '#56263C',
+  text: '#FFDDE9', textMuted: '#FFB8CB', textDim: '#E3A7B8',
+  accent: '#E65A5A', activeTab: '#FF6363',
+  teal: '#FF8B7A', tealDim: '#D96E6E', tealBg: '#50212B',
   heading: "'Playfair Display', Georgia, serif",
   body: "'Inter', system-ui, sans-serif",
 };
@@ -1412,6 +1417,11 @@ function App() {
     try { const saved = localStorage.getItem("ibpsych_visited_studies"); return saved ? JSON.parse(saved) : []; }
     catch { return []; }
   });
+  const [studyResponse, setStudyResponse] = useState(() => {
+    try { const saved = localStorage.getItem("ibpsych_study_response"); return saved ? JSON.parse(saved) : {}; }
+    catch { return {}; }
+  });
+  const [studyFeedback, setStudyFeedback] = useState({});
   const [essayForm, setEssayForm] = useState({ type: "ERQ", question: "", answer: "" });
 
   // Persist essays to localStorage whenever they change
@@ -1423,6 +1433,10 @@ function App() {
     try { localStorage.setItem("ibpsych_visited_studies", JSON.stringify(visitedStudies)); }
     catch (e) { console.warn("Could not save visited studies:", e); }
   }, [visitedStudies]);
+  useEffect(() => {
+    try { localStorage.setItem("ibpsych_study_response", JSON.stringify(studyResponse)); }
+    catch (e) { console.warn("Could not save study responses:", e); }
+  }, [studyResponse]);
   useEffect(() => {
     try { localStorage.setItem("ibpsych_theme", theme); }
     catch (e) { console.warn("Could not save theme:", e); }
@@ -1485,6 +1499,36 @@ function App() {
     setVisitedStudies(prev => (prev.includes(id) ? prev : [...prev, id]));
   };
 
+  const studyKeywordGroups = [
+    { label: 'Context', keys: ['context', 'background', 'setting', 'framework', 'theoretical', 'environment'] },
+    { label: 'Aim', keys: ['aim', 'purpose', 'objective', 'hypothesis', 'investigate', 'goal'] },
+    { label: 'Procedure', keys: ['procedure', 'method', 'participants', 'sample', 'design', 'experiment', 'task'] },
+    { label: 'Results', keys: ['result', 'finding', 'significant', 'increase', 'decrease', 'mean', 'correlation'] },
+    { label: 'Conclusion', keys: ['conclusion', 'suggests', 'indicates', 'supports', 'shows', 'therefore'] },
+    { label: 'Strengths', keys: ['strength', 'valid', 'reliability', 'control', 'replicability', 'ecological'] },
+    { label: 'Weaknesses', keys: ['weakness', 'limitation', 'bias', 'ethic', 'external validity', 'generalisation'] },
+  ];
+
+  const evaluateStudySummary = (text) => {
+    const lower = (text || '').toLowerCase();
+    const data = studyKeywordGroups.map(group => {
+      const matched = group.keys.some(k => lower.includes(k));
+      return { label: group.label, matched };
+    });
+    const matchedCount = data.filter(g => g.matched).length;
+    let message = `You covered ${matchedCount} of ${studyKeywordGroups.length} core concept groups.`;
+    if (matchedCount >= 6) message = 'Excellent coverage of study concepts!';
+    else if (matchedCount >= 4) message = 'Good progress; try adding a couple more concepts.';
+    else message = 'Add more key study concepts for a complete summary.';
+
+    return { data, matchedCount, message };
+  };
+
+  const handleStudyResponseUpdate = (studyId, value) => {
+    setStudyResponse(prev => ({ ...prev, [studyId]: value }));
+    setStudyFeedback(prev => ({ ...prev, [studyId]: evaluateStudySummary(value) }));
+  };
+
   const topicsForCurrent = [...new Set((studies[studyTopic] || []).map(s => s.topic))];
   const filteredStudies = (studies[studyTopic] || []).filter(s => {
     const q = searchTerm.toLowerCase();
@@ -1506,9 +1550,9 @@ function App() {
   // ── STYLES ──
   const S = {
     page: { minHeight: "100vh", background: palette.bg, color: palette.text, fontFamily: palette.body },
-    header: { position: "sticky", top: 0, zIndex: 99, background: palette.surface, borderBottom: `1px solid ${palette.border}`, padding: "16px 24px", boxShadow: "0 4px 22px rgba(45,57,78,.08)" },
-    headerInner: { maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 },
-    h1: { margin: "0", fontSize: 28, fontWeight: 700, fontFamily: palette.heading, background: `linear-gradient(125deg, ${palette.activeTab}, ${palette.accent})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" },
+    header: { position: "sticky", top: 0, zIndex: 999, background: theme === "dark" ? "#29141d" : "#ffffff", borderBottom: `1px solid ${palette.border}`, padding: "18px 24px", boxShadow: "0 4px 22px rgba(43,62,90,.12)" },
+    headerInner: { maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" },
+    h1: { margin: "0", fontSize: 30, fontWeight: 700, fontFamily: palette.heading, background: `linear-gradient(125deg, ${palette.activeTab}, ${palette.accent}, ${palette.teal})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", position: "relative", zIndex: 1000, lineHeight: 1.2 },
     subtitle: { margin: "4px 0 0", color: palette.textDim, fontSize: 14, fontFamily: palette.body, fontWeight: 500, letterSpacing: 0.3, lineHeight: 1.5 },
     tabBar: { display: "flex", gap: 10, overflowX: "auto", paddingBottom: 0, alignItems: "center" },
     tab: (active) => ({ padding: "12px 20px", background: active ? palette.activeTab : palette.surface, border: `1px solid ${active ? palette.accent : palette.border}`, borderBottom: active ? `3px solid ${palette.accent}` : `1px solid ${palette.border}`, color: active ? "#fff" : palette.text, cursor: "pointer", fontSize: 15, fontFamily: palette.body, fontWeight: active ? 600 : 500, borderRadius: 8, transition: "all .2s ease", whiteSpace: "nowrap", letterSpacing: 0.2, boxShadow: active ? "0 8px 22px rgba(124,94,255,.25)" : "0 2px 8px rgba(0,0,0,.05)" }),
@@ -1525,7 +1569,6 @@ function App() {
       <div style={S.header}>
         <div style={S.headerInner}>
           <h1 style={S.h1}>IB Psychology HL</h1>
-          <p style={S.subtitle}>{allStudies.length} studies · {allKeyTerms.length} key terms · Full revision companion</p>
           <button onClick={() => setTheme(prev => prev === "dark" ? "light" : "dark")}
             style={{
               marginBottom: 12,
@@ -1606,6 +1649,29 @@ function App() {
                         <div style={{ marginTop: 16, padding: "10px 14px", background: `${acc}08`, borderRadius: 8, borderLeft: `3px solid ${acc}` }}>
                           <span style={{ fontSize: 11, fontFamily: T.body, fontWeight: 700, color: acc }}>USE FOR: </span>
                           <span style={{ fontSize: 12.5, color: T.text, opacity: 0.85 }}>{study.useFor}</span>
+                        </div>
+
+                        <div style={{ marginTop: 20, padding: "14px", background: theme === 'dark' ? '#3f1d28' : '#f7faff', border: `1px solid ${palette.border}`, borderRadius: 10 }}>
+                          <h4 style={{ margin: 0, fontSize: 14, color: palette.text, fontFamily: palette.heading, fontWeight: 700 }}>Write your study summary here</h4>
+                          <p style={{ margin: "6px 0 10px", color: palette.textMuted, fontSize: 12 }}>Tip: include context, aim, procedure, results, conclusion, strengths, weaknesses.</p>
+                          <textarea
+                            value={studyResponse[study.id] || ''}
+                            onChange={e => handleStudyResponseUpdate(study.id, e.target.value)}
+                            placeholder="Write your study response..."
+                            style={{ width: '100%', minHeight: 110, padding: '10px 12px', borderRadius: 8, border: `1px solid ${palette.border}`, background: palette.surface, color: palette.text, fontSize: 13, fontFamily: palette.body, resize: 'vertical' }}
+                          />
+                          {studyFeedback[study.id] && (
+                            <div style={{ marginTop: 12, color: palette.text, fontSize: 12 }}>
+                              <p style={{ margin: 0, fontWeight: 700, color: palette.text }}>{studyFeedback[study.id].message}</p>
+                              <ul style={{ marginTop: 8, paddingLeft: 20 }}>
+                                {studyFeedback[study.id].data.map(metric => (
+                                  <li key={metric.label} style={{ color: metric.matched ? '#2c7a3f' : '#b2645f', fontSize: 12, lineHeight: 1.45 }}>
+                                    {metric.label}: {metric.matched ? 'Present' : 'Missing'}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                         </div>
                       </div>
                     )}
