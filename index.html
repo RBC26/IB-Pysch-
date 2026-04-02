@@ -9,14 +9,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background: linear-gradient(140deg,#f6f9ff,#fdfdff);color:#1f2a44;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+body{background: linear-gradient(140deg,#F5F4FA,#FEFEFF);color:#2E2E3A;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 ::-webkit-scrollbar{width:8px}
-::-webkit-scrollbar-track{background:#e8effb}
-::-webkit-scrollbar-thumb{background:#c5d0e6;border-radius:999px}
-button,select,input,textarea{font-family:"DM Sans",system-ui,sans-serif}
+::-webkit-scrollbar-track{background:#ECE9F5}
+::-webkit-scrollbar-thumb{background:#BEC6DF;border-radius:999px}
+button,select,input,textarea{font-family:"Inter",system-ui,sans-serif}
 button,select,input,textarea{transition:all .18s ease-in-out;}
-button:hover,select:hover,input:hover,textarea:hover{filter:brightness(1.05);}
-button:focus,select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(94,234,212,.3);}
+button:hover,select:hover,input:hover,textarea:hover{background:#FF6F61;color:#fff;box-shadow:0 8px 20px rgba(255,111,97,.22);transform: translateY(-1px);}
+button:focus,select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(255,111,97,.35);}
 .modern-card{transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;}
 .modern-card:hover{transform: translateY(-3px);box-shadow:0 14px 30px rgba(30,44,80,.16);}
 .modern-tab:hover{transform: translateY(-1px);}
@@ -1368,21 +1368,19 @@ function generateDefinitionQuestion() {
 // ─────────────────────────────────────────────────────────────────────
 const fontLink = document.createElement('link');
 fontLink.rel = 'stylesheet';
-fontLink.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;600;700&display=swap';
-if (!document.head.querySelector('link[href*="DM+Sans"]')) document.head.appendChild(fontLink);
+fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap';
+if (!document.head.querySelector('link[href*="Inter"]')) document.head.appendChild(fontLink);
 
 // ─────────────────────────────────────────────────────────────────────
 // THEME
 // ─────────────────────────────────────────────────────────────────────
 const T = {
-  bg: '#edf5ff', surface: '#ffffff', surfaceHover: '#d9eaff', border: '#b8ceff',
-  text: '#102347', textMuted: '#4f6ea4', textDim: '#7b8cb8',
+  bg: '#F5F4FA', surface: '#FFFFFF', surfaceHover: '#E6E0F6', border: '#D8D8E8',
+  text: '#2E2E3A', textMuted: '#6B6B7B', textDim: '#9EA2B8',
+  accent: '#FF6F61', activeTab: '#7D5FFF',
   teal: '#3b86ff', tealDim: '#205fc8', tealBg: '#e3efff',
-  blue: '#1f5cff', navy: '#153f8c', sky: '#5c97ff',
-  coral: '#ff6f8c', purple: '#8d6bff', amber: '#ffb348', pink: '#ff7da4',
-  green: '#3ab28c', greenDim: '#1f7f6a',
-  heading: "'Source Serif 4', Georgia, serif",
-  body: "'DM Sans', system-ui, sans-serif",
+  heading: "'Playfair Display', Georgia, serif",
+  body: "'Inter', system-ui, sans-serif",
 };
 const topicAccents = {
   biological: '#5eead4', cognitive: '#a78bfa', sociocultural: '#fbbf24',
@@ -1390,14 +1388,12 @@ const topicAccents = {
 };
 
 const darkT = {
-  bg: '#290d12', surface: '#3a131b', surfaceHover: '#4f1a23', border: '#6a2030',
-  text: '#ffd8e2', textMuted: '#ffb4c3', textDim: '#d995a9',
-  teal: '#ff5a7f', tealDim: '#d63c55', tealBg: '#401324',
-  red: '#ff3b59', maroon: '#b22a43', fire: '#ff5d76',
-  coral: '#ff6c85', purple: '#b25d8e', amber: '#ff975c', pink: '#ff84aa',
-  green: '#ff9ba6', greenDim: '#d66278',
-  heading: "'Source Serif 4', Georgia, serif",
-  body: "'DM Sans', system-ui, sans-serif",
+  bg: '#2E0C10', surface: '#3D111C', surfaceHover: '#4E1A27', border: '#6B2135',
+  text: '#FFD9E3', textMuted: '#FFB9C9', textDim: '#D99DB0',
+  accent: '#FF6F61', activeTab: '#FF5F55',
+  teal: '#FF7D7A', tealDim: '#D95B57', tealBg: '#4A1A27',
+  heading: "'Playfair Display', Georgia, serif",
+  body: "'Inter', system-ui, sans-serif",
 };
 
 // ─────────────────────────────────────────────────────────────────────
@@ -1412,6 +1408,10 @@ function App() {
     try { const saved = localStorage.getItem("ibpsych_essays"); return saved ? JSON.parse(saved) : []; }
     catch { return []; }
   });
+  const [visitedStudies, setVisitedStudies] = useState(() => {
+    try { const saved = localStorage.getItem("ibpsych_visited_studies"); return saved ? JSON.parse(saved) : []; }
+    catch { return []; }
+  });
   const [essayForm, setEssayForm] = useState({ type: "ERQ", question: "", answer: "" });
 
   // Persist essays to localStorage whenever they change
@@ -1419,6 +1419,10 @@ function App() {
     try { localStorage.setItem("ibpsych_essays", JSON.stringify(essays)); }
     catch (e) { console.warn("Could not save essays:", e); }
   }, [essays]);
+  useEffect(() => {
+    try { localStorage.setItem("ibpsych_visited_studies", JSON.stringify(visitedStudies)); }
+    catch (e) { console.warn("Could not save visited studies:", e); }
+  }, [visitedStudies]);
   useEffect(() => {
     try { localStorage.setItem("ibpsych_theme", theme); }
     catch (e) { console.warn("Could not save theme:", e); }
@@ -1476,6 +1480,11 @@ function App() {
 
   const nextQuestion = () => setGameState(g => ({ ...g, current: generateQuestion(g.mode), answered: null }));
 
+  const toggleStudy = (id) => {
+    setOpenStudyId(prev => (prev === id ? null : id));
+    setVisitedStudies(prev => (prev.includes(id) ? prev : [...prev, id]));
+  };
+
   const topicsForCurrent = [...new Set((studies[studyTopic] || []).map(s => s.topic))];
   const filteredStudies = (studies[studyTopic] || []).filter(s => {
     const q = searchTerm.toLowerCase();
@@ -1497,16 +1506,16 @@ function App() {
   // ── STYLES ──
   const S = {
     page: { minHeight: "100vh", background: palette.bg, color: palette.text, fontFamily: palette.body },
-    header: { background: "transparent", borderBottom: `1px solid ${palette.border}`, padding: "20px 24px 0" },
-    headerInner: { maxWidth: 1100, margin: "0 auto" },
-    h1: { margin: "0 0 2px", fontSize: 32, fontWeight: 700, fontFamily: palette.heading, background: `linear-gradient(125deg, ${palette.teal}, ${palette.purple})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" },
-    subtitle: { margin: "0 0 16px", color: palette.textDim, fontSize: 13, fontFamily: palette.body, fontWeight: 500, letterSpacing: 0.3 },
-    tabBar: { display: "flex", gap: 8, overflowX: "auto", paddingBottom: 0 },
-    tab: (active) => ({ padding: "10px 18px", background: active ? palette.surfaceHover : "transparent", border: "none", borderBottom: active ? `2.5px solid ${palette.teal}` : "2.5px solid transparent", color: active ? palette.text : palette.textMuted, cursor: "pointer", fontSize: 13, fontFamily: palette.body, fontWeight: active ? 700 : 500, borderRadius: "8px 8px 0 0", transition: "all .2s ease", whiteSpace: "nowrap", letterSpacing: 0.2, boxShadow: active ? "0 6px 20px rgba(43,74,141,.08)" : "none" }),
-    main: { maxWidth: 1120, margin: "0 auto", padding: "28px 20px 40px" },
-    pill: (active, color) => ({ padding: "8px 18px", background: active ? color : palette.surface, border: active ? "none" : `1px solid ${palette.border}`, borderRadius: 999, color: active ? "#fff" : palette.text, cursor: "pointer", fontSize: 12, fontFamily: palette.body, fontWeight: 600, transition: "all 0.2s ease", letterSpacing: 0.2, boxShadow: active ? `0 10px 25px ${color}35` : "none" }),
-    card: (open, color) => ({ background: open ? `${color}15` : palette.surface, border: `1px solid ${open ? color + '55' : palette.border}`, borderRadius: 16, overflow: "hidden", transition: "all .24s ease", boxShadow: open ? `0 18px 42px rgba(47,65,102,.13)` : "0 6px 18px rgba(43,66,110,.06)", zIndex: open ? 2 : 1 }),
-    input: { padding: "11px 14px", background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 12, color: palette.text, fontSize: 13, fontFamily: palette.body, outline: "none", transition: "border-color .2s ease, box-shadow .2s ease" },
+    header: { position: "sticky", top: 0, zIndex: 99, background: palette.surface, borderBottom: `1px solid ${palette.border}`, padding: "16px 24px", boxShadow: "0 4px 22px rgba(45,57,78,.08)" },
+    headerInner: { maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 },
+    h1: { margin: "0", fontSize: 28, fontWeight: 700, fontFamily: palette.heading, background: `linear-gradient(125deg, ${palette.activeTab}, ${palette.accent})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" },
+    subtitle: { margin: "4px 0 0", color: palette.textDim, fontSize: 14, fontFamily: palette.body, fontWeight: 500, letterSpacing: 0.3, lineHeight: 1.5 },
+    tabBar: { display: "flex", gap: 10, overflowX: "auto", paddingBottom: 0, alignItems: "center" },
+    tab: (active) => ({ padding: "12px 20px", background: active ? palette.activeTab : palette.surface, border: `1px solid ${active ? palette.accent : palette.border}`, borderBottom: active ? `3px solid ${palette.accent}` : `1px solid ${palette.border}`, color: active ? "#fff" : palette.text, cursor: "pointer", fontSize: 15, fontFamily: palette.body, fontWeight: active ? 600 : 500, borderRadius: 8, transition: "all .2s ease", whiteSpace: "nowrap", letterSpacing: 0.2, boxShadow: active ? "0 8px 22px rgba(124,94,255,.25)" : "0 2px 8px rgba(0,0,0,.05)" }),
+    main: { maxWidth: 1120, margin: "0 auto", padding: "18px 20px 40px" },
+    pill: (active, color) => ({ padding: "9px 18px", background: active ? color : palette.surface, border: active ? "none" : `1px solid ${palette.border}`, borderRadius: 8, color: active ? "#fff" : palette.text, cursor: "pointer", fontSize: 14, fontFamily: palette.body, fontWeight: 600, transition: "all 0.2s ease", letterSpacing: 0.2, boxShadow: active ? `0 10px 25px ${color}40` : "none" }),
+    card: (open, color) => ({ background: open ? `${color}15` : palette.surface, border: `1px solid ${open ? color + '55' : palette.border}`, borderRadius: 12, overflow: "hidden", transition: "all .24s ease", boxShadow: open ? `0 18px 42px rgba(47,65,102,.13)` : "0 6px 18px rgba(43,66,110,.06)", zIndex: open ? 2 : 1 }),
+    input: { padding: "12px 16px", background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 8, color: palette.text, fontSize: 15, fontFamily: palette.body, outline: "none", lineHeight: "1.6", transition: "border-color .2s ease, box-shadow .2s ease" },
     methodCard: (color) => ({ background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 16, padding: 20, borderLeft: `4px solid ${color}`, boxShadow: "0 8px 24px rgba(42,67,108,.08)" }),
   };
 
@@ -1568,10 +1577,13 @@ function App() {
                 const open = openStudyId === study.id;
                 return (
                   <div key={study.id} className="modern-card" style={S.card(open, acc)}>
-                    <div onClick={() => setOpenStudyId(open ? null : study.id)} style={{ padding: "16px 20px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 14 }}>
+                    <div onClick={() => toggleStudy(study.id)} style={{ padding: "16px 20px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 14 }}>
                       <div style={{ flex: 1 }}>
-                        <span style={{ fontSize: 10, fontFamily: T.body, fontWeight: 700, letterSpacing: 1.2, color: acc, textTransform: "uppercase", background: `${acc}15`, padding: "3px 8px", borderRadius: 5 }}>{study.topic}</span>
-                        <h3 style={{ margin: "8px 0 0", fontSize: 15, color: T.text, lineHeight: 1.45, fontFamily: T.heading, fontWeight: 600 }}>{study.name}</h3>
+                        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                          <span style={{ fontSize: 10, fontFamily: palette.body, fontWeight: 600, letterSpacing: 1.2, color: acc, textTransform: "capitalize", background: `${acc}20`, padding: "4px 9px", borderRadius: 6 }}>{study.topic}</span>
+                          {visitedStudies.includes(study.id) && <span style={{ fontSize: 11, color: palette.accent, fontWeight: 600 }}>• read</span>}
+                        </div>
+                        <h3 style={{ margin: "8px 0 0", fontSize: 16, color: palette.text, lineHeight: 1.45, fontFamily: palette.heading, fontWeight: 600 }}>{study.name}</h3>
                         {!open && <p style={{ margin: "5px 0 0", fontSize: 12.5, color: T.textMuted, lineHeight: 1.5 }}>{(study.aim || "").slice(0, 100)}…</p>}
                       </div>
                       <span style={{ fontSize: 14, color: acc, flexShrink: 0, marginTop: 4, transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }}>▼</span>
