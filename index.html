@@ -1375,11 +1375,12 @@ if (!document.head.querySelector('link[href*="DM+Sans"]')) document.head.appendC
 // THEME
 // ─────────────────────────────────────────────────────────────────────
 const T = {
-  bg: '#f4f8ff', surface: '#ffffff', surfaceHover: '#f5f8ff', border: '#dce5f4',
-  text: '#1e2b44', textMuted: '#627394', textDim: '#8690a8',
-  teal: '#3ba9ff', tealDim: '#1b7cc9', tealBg: '#eaf5ff',
-  coral: '#ff7965', purple: '#9c78ff', amber: '#ffbf47', pink: '#ff7dae',
-  green: '#57d8a2', greenDim: '#1c8b66',
+  bg: '#edf5ff', surface: '#ffffff', surfaceHover: '#d9eaff', border: '#b8ceff',
+  text: '#102347', textMuted: '#4f6ea4', textDim: '#7b8cb8',
+  teal: '#3b86ff', tealDim: '#205fc8', tealBg: '#e3efff',
+  blue: '#1f5cff', navy: '#153f8c', sky: '#5c97ff',
+  coral: '#ff6f8c', purple: '#8d6bff', amber: '#ffb348', pink: '#ff7da4',
+  green: '#3ab28c', greenDim: '#1f7f6a',
   heading: "'Source Serif 4', Georgia, serif",
   body: "'DM Sans', system-ui, sans-serif",
 };
@@ -1389,11 +1390,12 @@ const topicAccents = {
 };
 
 const darkT = {
-  bg: '#0b1226', surface: '#111a35', surfaceHover: '#17254a', border: '#223151',
-  text: '#e6f1ff', textMuted: '#99a9ca', textDim: '#7089ac',
-  teal: '#3b9dff', tealDim: '#236ca6', tealBg: '#12283f',
-  coral: '#ff8f7f', purple: '#b58cff', amber: '#f9bf58', pink: '#ff92b0',
-  green: '#75e4b3', greenDim: '#2a7f5d',
+  bg: '#290d12', surface: '#3a131b', surfaceHover: '#4f1a23', border: '#6a2030',
+  text: '#ffd8e2', textMuted: '#ffb4c3', textDim: '#d995a9',
+  teal: '#ff5a7f', tealDim: '#d63c55', tealBg: '#401324',
+  red: '#ff3b59', maroon: '#b22a43', fire: '#ff5d76',
+  coral: '#ff6c85', purple: '#b25d8e', amber: '#ff975c', pink: '#ff84aa',
+  green: '#ff9ba6', greenDim: '#d66278',
   heading: "'Source Serif 4', Georgia, serif",
   body: "'DM Sans', system-ui, sans-serif",
 };
@@ -1420,8 +1422,13 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem("ibpsych_theme", theme); }
     catch (e) { console.warn("Could not save theme:", e); }
-    document.body.style.background = theme === "dark" ? "#0b1226" : "linear-gradient(140deg,#f6f9ff,#fdfdff)";
-    document.body.style.color = theme === "dark" ? "#e6f1ff" : "#1f2a44";
+    if (theme === "dark") {
+      document.body.style.background = "linear-gradient(145deg, #2c0f18, #5f1624)";
+      document.body.style.color = "#ffd8e2";
+    } else {
+      document.body.style.background = "linear-gradient(145deg, #e4f1ff, #c5ddff)";
+      document.body.style.color = "#102347";
+    }
   }, [theme]);
   const [gameState, setGameState] = useState({ mode: "menu", score: 0, streak: 0, current: null, answered: null, total: 0, correct: 0 });
   const [rmTab, setRmTab] = useState("quantitative");
