@@ -2,40 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>IB Psychology HL Revision Companion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Psychology HL Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background: linear-gradient(140deg,#F5F4FA,#FEFEFF);color:#2E2E3A;overflow-x:hidden;-webkit-font-smoothing:antialiased;scrollbar-width:thin;scrollbar-color:#8a9cc6 #e8ebf6;}
-*{scrollbar-width:thin;scrollbar-color:#8a9cc6 #e8ebf6}
-::-webkit-scrollbar{width:6px;}
-::-webkit-scrollbar-track{background:#ebf0ff;}
-::-webkit-scrollbar-thumb{background:#8a9cc6;border-radius:999px;}
-::-webkit-scrollbar-corner{background:transparent;}
-button,select,input,textarea{font-family:"Inter",system-ui,sans-serif}
-button,select,input,textarea{transition:all .18s ease-in-out;}
-button:hover,select:hover,input:hover,textarea:hover{background:#2f6ddf;color:#fff;box-shadow:0 8px 20px rgba(47,109,223,.24);transform: translateY(-1px);}
-button:focus,select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(47,109,223,.30);}
-.modern-card{transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;}
-.modern-card:hover{transform: translateY(-3px);box-shadow:0 14px 30px rgba(30,44,80,.16);}
-.modern-tab:hover{transform: translateY(-1px);}
-.fade-in{animation: fadeIn .32s ease forwards;}
-@keyframes fadeIn{0%{opacity:0;transform: translateY(6px);}100%{opacity:1;transform: translateY(0);}}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+ul,ol{list-style:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--scrollbar-track)}
+::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:9999px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-tertiary)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-muted);color:var(--text-primary)}
+
+/* ── COBALT SKY (Default) ── */
+:root,[data-theme="cobalt-sky"]{
+  --bg-primary:#FFFFFF;--bg-secondary:#F7F8FA;--bg-tertiary:#EFF1F5;
+  --bg-card:#FFFFFF;--bg-card-hover:#F9FAFB;--bg-navbar:#FFFFFF;--bg-input:#F5F6F8;
+  --text-primary:#111827;--text-secondary:#6B7280;--text-tertiary:#9CA3AF;
+  --text-muted:#D1D5DB;--text-inverse:#FFFFFF;
+  --accent:#2563EB;--accent-hover:#1D4FD7;
+  --accent-muted:rgba(37,99,235,0.10);--accent-subtle:rgba(37,99,235,0.05);
+  --success:#059669;--success-muted:rgba(5,150,105,0.10);
+  --warning:#D97706;--warning-muted:rgba(217,119,6,0.10);
+  --danger:#DC2626;--danger-muted:rgba(220,38,38,0.10);
+  --border:#E5E7EB;--border-light:#F3F4F6;--divider:#F3F4F6;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.08);--shadow-lg:0 8px 24px rgba(0,0,0,0.10);
+  --navbar-border:#E5E7EB;--scrollbar-track:#F3F4F6;--scrollbar-thumb:#D1D5DB;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-full:9999px;
+}
+
+/* ── MIDNIGHT EMBER ── */
+[data-theme="midnight-ember"]{
+  --bg-primary:#0D0F11;--bg-secondary:#141618;--bg-tertiary:#1A1D21;
+  --bg-card:#171A1E;--bg-card-hover:#1E2226;--bg-navbar:#111315;--bg-input:#1A1D21;
+  --text-primary:#E8DED0;--text-secondary:#A09585;--text-tertiary:#6B6058;
+  --text-muted:#4A433C;--text-inverse:#0D0F11;
+  --accent:#E8944A;--accent-hover:#F0A55C;
+  --accent-muted:rgba(232,148,74,0.14);--accent-subtle:rgba(232,148,74,0.07);
+  --success:#5CB87A;--success-muted:rgba(92,184,122,0.14);
+  --warning:#D4A24C;--warning-muted:rgba(212,162,76,0.14);
+  --danger:#D47272;--danger-muted:rgba(212,114,114,0.14);
+  --border:rgba(255,255,255,0.07);--border-light:rgba(255,255,255,0.04);
+  --divider:rgba(255,255,255,0.05);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.40);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.45);--shadow-lg:0 8px 24px rgba(0,0,0,0.55);
+  --navbar-border:rgba(255,255,255,0.06);
+  --scrollbar-track:#141618;--scrollbar-thumb:#2A2D32;
+}
+
+/* ── SOFT FOCUS ── */
+[data-theme="soft-focus"]{
+  --bg-primary:#F5F3EF;--bg-secondary:#EDEBE6;--bg-tertiary:#E5E3DD;
+  --bg-card:#FAF9F6;--bg-card-hover:#F0EEE9;--bg-navbar:#F5F3EF;--bg-input:#EDEBE6;
+  --text-primary:#4A4540;--text-secondary:#7A756E;--text-tertiary:#9E998F;
+  --text-muted:#C4BFB5;--text-inverse:#F5F3EF;
+  --accent:#7B9E87;--accent-hover:#6B8E77;
+  --accent-muted:rgba(123,158,135,0.14);--accent-subtle:rgba(123,158,135,0.07);
+  --success:#7B9E87;--success-muted:rgba(123,158,135,0.14);
+  --warning:#C4A265;--warning-muted:rgba(196,162,101,0.14);
+  --danger:#C08080;--danger-muted:rgba(192,128,128,0.14);
+  --border:rgba(0,0,0,0.07);--border-light:rgba(0,0,0,0.04);--divider:rgba(0,0,0,0.05);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.06);--shadow-lg:0 8px 24px rgba(0,0,0,0.08);
+  --navbar-border:rgba(0,0,0,0.07);--scrollbar-track:#EDEBE6;--scrollbar-thumb:#D5D1CA;
+}
+
+/* ── DEEP FOCUS ── */
+[data-theme="deep-focus"]{
+  --bg-primary:#1A1A2E;--bg-secondary:#16162A;--bg-tertiary:#222240;
+  --bg-card:#1E1E36;--bg-card-hover:#26264A;--bg-navbar:#141428;--bg-input:#222240;
+  --text-primary:#F0F0F5;--text-secondary:#B8B8D0;--text-tertiary:#7878A0;
+  --text-muted:#4A4A70;--text-inverse:#1A1A2E;
+  --accent:#9D7BEA;--accent-hover:#B08FF0;
+  --accent-muted:rgba(157,123,234,0.16);--accent-subtle:rgba(157,123,234,0.08);
+  --success:#5CC9A7;--success-muted:rgba(92,201,167,0.16);
+  --warning:#F0C05A;--warning-muted:rgba(240,192,90,0.16);
+  --danger:#F07070;--danger-muted:rgba(240,112,112,0.16);
+  --border:rgba(157,123,234,0.18);--border-light:rgba(157,123,234,0.09);
+  --divider:rgba(157,123,234,0.10);
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.50);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.45);--shadow-lg:0 8px 24px rgba(0,0,0,0.55);
+  --navbar-border:rgba(157,123,234,0.14);
+  --scrollbar-track:#16162A;--scrollbar-thumb:#3A3A60;
+}
+
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-secondary);color:var(--text-primary);min-height:100vh;line-height:1.6}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp 0.25s ease}
+
+.progress-bar-track{height:8px;background:var(--border);border-radius:var(--radius-full);overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:var(--radius-full);transition:width 0.4s ease}
+
+.writeout-ta{width:100%;min-height:88px;padding:10px 12px;background:var(--bg-input);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:'Inter',sans-serif;font-size:13px;line-height:1.7;resize:vertical;transition:border-color 0.2s;outline:none}
+.writeout-ta:focus{border-color:var(--accent)}
+
+.scope-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--radius-sm);cursor:pointer;transition:background 0.15s}
+.scope-item:hover{background:var(--accent-muted)}
+.scope-item input[type="checkbox"]{accent-color:var(--accent);width:14px;height:14px}
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script type="text/babel">
-const { useState, useEffect, useRef } = React;
-
-
-
-// ─────────────────────────────────────────────────────────────
-// DATA — STUDIES (EXPANDED WITH EXAM-READY DETAIL)
-// ─────────────────────────────────────────────────────────────
+const { useState, useEffect, useRef, useMemo } = React;
 
 const studies = {
   biological: [
@@ -1365,311 +1448,654 @@ function generateDefinitionQuestion() {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────
-// FONT IMPORT
-// ─────────────────────────────────────────────────────────────────────
-const fontLink = document.createElement('link');
-fontLink.rel = 'stylesheet';
-fontLink.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap';
-if (!document.head.querySelector('link[href*="Inter"]')) document.head.appendChild(fontLink);
 
-// ─────────────────────────────────────────────────────────────────────
-// THEME
-// A calm, professional blue palette for light mode and a focused warm red for dark mode
-// Accessible pairings: navy (#1E4CC0), sapphire (#2F6DDF), and soft sky (#DCE9FF) for light
-// Dark mode accent: coral (#E65A5A), blush (#FFB8CB), and berry (#3E1E2A) for depth and readability
-// ─────────────────────────────────────────────────────────────────────
-const T = {
-  bg: '#F6F8FF', surface: '#FFFFFF', surfaceHover: '#E8F1FF', border: '#D7E3F9',
-  text: '#142642', textMuted: '#5D6C8D', textDim: '#8A9CB8',
-  accent: '#2F6DDF', activeTab: '#1E4CC0',
-  teal: '#436EF2', tealDim: '#2255D0', tealBg: '#DCE9FF',
-  heading: "'Playfair Display', Georgia, serif",
-  body: "'Inter', system-ui, sans-serif",
-};
+
+// ── STOP WORDS ────────────────────────────────────────────────
+const STOP = new Set(['the','a','an','is','was','were','are','be','been','being',
+  'have','has','had','do','does','did','will','would','could','should','may',
+  'might','shall','can','need','to','of','in','on','at','by','for','with',
+  'about','against','between','into','through','during','before','after',
+  'above','below','from','up','down','out','off','over','under','again',
+  'further','then','once','here','there','when','where','why','how','all',
+  'both','each','few','more','most','other','some','such','no','not','only',
+  'same','so','than','too','very','just','but','and','or','nor','if',
+  'because','as','until','while','although','though','since','unless',
+  'however','therefore','thus','this','that','these','those','it','its',
+  'they','their','them','we','our','us','you','your','he','she','him','her',
+  'his','who','which','what','study','studies','research','found','showed',
+  'finding','findings','participants','participant','also','using','used',
+  'one','two','three','four','five','group','groups','were']);
+
+function extractKeyTerms(text, maxTerms) {
+  maxTerms = maxTerms || 14;
+  if (!text) return [];
+  const freq = {};
+  text.toLowerCase()
+    .replace(/[^a-z\s-]/g, ' ')
+    .split(/\s+/)
+    .forEach(function(w) {
+      var stem = w.replace(/(ing|tion|tions|ness|ment|ed|ly|er|est|s)$/, '');
+      if (stem.length >= 4 && !STOP.has(w) && !STOP.has(stem)) {
+        freq[stem] = (freq[stem] || 0) + 1;
+      }
+    });
+  return Object.entries(freq)
+    .sort(function(a, b) { return b[1] - a[1]; })
+    .slice(0, maxTerms)
+    .map(function(e) { return e[0]; });
+}
+
+function scoreSection(userText, actualText) {
+  if (!actualText) return { score: 0, hits: [], misses: [], terms: [] };
+  var terms = extractKeyTerms(actualText);
+  if (!terms.length) return { score: 0, hits: [], misses: [], terms: [] };
+  var userLower = (userText || '').toLowerCase();
+  var hits = terms.filter(function(t) { return userLower.indexOf(t) !== -1; });
+  var misses = terms.filter(function(t) { return userLower.indexOf(t) === -1; });
+  var score = Math.round((hits.length / terms.length) * 100);
+  return { score: score, hits: hits, misses: misses, terms: terms };
+}
+
+function markWriteOut(userAnswers, study) {
+  var fields = [
+    { key: 'context',    label: 'Context',    text: study.context },
+    { key: 'aim',        label: 'Aim',        text: study.aim },
+    { key: 'procedure',  label: 'Procedure',  text: study.procedure },
+    { key: 'results',    label: 'Results',    text: study.results },
+    { key: 'conclusion', label: 'Conclusion', text: study.conclusion },
+    { key: 'strengths',  label: 'Strengths',  text: (study.strengths || []).join(' ') },
+    { key: 'weaknesses', label: 'Weaknesses', text: (study.weaknesses || []).join(' ') },
+  ];
+  var marks = {};
+  var total = 0;
+  fields.forEach(function(f) {
+    var result = scoreSection(userAnswers[f.key] || '', f.text);
+    marks[f.key] = Object.assign({}, result, { label: f.label, actualText: f.text });
+    total += result.score;
+  });
+  return { marks: marks, avgScore: Math.round(total / fields.length), fields: fields };
+}
+
+// ── TOPIC ACCENTS ─────────────────────────────────────────────
 const topicAccents = {
   biological: '#5eead4', cognitive: '#a78bfa', sociocultural: '#fbbf24',
   abnormal: '#fb7185', developmental: '#38bdf8',
 };
 
-const darkT = {
-  bg: '#1F1015', surface: '#2F1620', surfaceHover: '#3E1E2A', border: '#56263C',
-  text: '#FFDDE9', textMuted: '#FFB8CB', textDim: '#E3A7B8',
-  accent: '#E65A5A', activeTab: '#FF6363',
-  teal: '#FF8B7A', tealDim: '#D96E6E', tealBg: '#50212B',
-  heading: "'Playfair Display', Georgia, serif",
-  body: "'Inter', system-ui, sans-serif",
+// ── GAME SCOPE FILTER ─────────────────────────────────────────
+function GameScopeFilter({ gameFilter, setGameFilter, allStudies, removedIds }) {
+  const [search, setSearch] = useState('');
+  const activePool = allStudies.filter(s => !removedIds.includes(s.id));
+  const approaches = ['biological','cognitive','sociocultural','abnormal','developmental'];
+  const approachColors = { biological:'#5eead4', cognitive:'#a78bfa', sociocultural:'#fbbf24', abnormal:'#fb7185', developmental:'#38bdf8' };
+
+  const filteredForPick = activePool.filter(s =>
+    !search || s.name.toLowerCase().includes(search.toLowerCase()) || s.topic.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const toggleId = (id) => {
+    setGameFilter(f => ({
+      ...f,
+      selectedIds: f.selectedIds.includes(id)
+        ? f.selectedIds.filter(x => x !== id)
+        : [...f.selectedIds, id]
+    }));
+  };
+
+  const approachPool = (studies[gameFilter.approach] || []).filter(s => !removedIds.includes(s.id));
+  const scopeCount = gameFilter.scope === 'all' ? activePool.length
+    : gameFilter.scope === 'approach' ? approachPool.length
+    : gameFilter.selectedIds.length;
+
+  return (
+    <div style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-lg)', padding:'18px 20px', marginBottom:'22px', boxShadow:'var(--shadow-sm)' }}>
+      <div style={{ fontSize:11, fontWeight:700, color:'var(--text-tertiary)', textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:12 }}>
+        STUDY POOL — {scopeCount} studies selected
+      </div>
+      <div style={{ display:'flex', gap:8, marginBottom:14, flexWrap:'wrap' }}>
+        {[['all','All Studies'],['approach','By Approach'],['selected','Pick Studies']].map(([val, label]) => (
+          <button key={val} onClick={() => setGameFilter(f => ({...f, scope: val}))}
+            style={{ padding:'7px 16px', borderRadius:'var(--radius-sm)', border:'1.5px solid', borderColor: gameFilter.scope === val ? 'var(--accent)' : 'var(--border)', background: gameFilter.scope === val ? 'var(--accent-muted)' : 'transparent', color: gameFilter.scope === val ? 'var(--accent)' : 'var(--text-secondary)', fontWeight: gameFilter.scope === val ? 700 : 500, fontSize:13, cursor:'pointer', transition:'all 0.15s' }}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {gameFilter.scope === 'approach' && (
+        <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
+          {approaches.map(a => {
+            const cnt = (studies[a]||[]).filter(s => !removedIds.includes(s.id)).length;
+            const active = gameFilter.approach === a;
+            const col = approachColors[a];
+            return (
+              <button key={a} onClick={() => setGameFilter(f => ({...f, approach: a}))}
+                style={{ padding:'6px 14px', borderRadius:'var(--radius-full)', border:'1.5px solid', borderColor: active ? col : 'var(--border)', background: active ? col+'22' : 'transparent', color: active ? col : 'var(--text-secondary)', fontSize:12, fontWeight: active ? 700 : 500, cursor:'pointer', transition:'all 0.15s', textTransform:'capitalize' }}>
+                {a} ({cnt})
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {gameFilter.scope === 'selected' && (
+        <div>
+          <input placeholder="Search studies…" value={search} onChange={e => setSearch(e.target.value)}
+            style={{ width:'100%', padding:'8px 12px', background:'var(--bg-input)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-primary)', fontSize:13, marginBottom:10, outline:'none' }} />
+          <div style={{ display:'flex', gap:8, marginBottom:8, alignItems:'center' }}>
+            <button onClick={() => setGameFilter(f => ({...f, selectedIds: activePool.map(s=>s.id)}))}
+              style={{ fontSize:11, padding:'4px 10px', borderRadius:'var(--radius-sm)', border:'1px solid var(--border)', background:'transparent', color:'var(--text-secondary)', cursor:'pointer' }}>
+              Select All
+            </button>
+            <button onClick={() => setGameFilter(f => ({...f, selectedIds: []}))}
+              style={{ fontSize:11, padding:'4px 10px', borderRadius:'var(--radius-sm)', border:'1px solid var(--border)', background:'transparent', color:'var(--text-secondary)', cursor:'pointer' }}>
+              Clear
+            </button>
+            <span style={{ fontSize:11, color:'var(--text-tertiary)', marginLeft:4 }}>{gameFilter.selectedIds.length} selected</span>
+          </div>
+          <div style={{ maxHeight:200, overflowY:'auto', display:'flex', flexDirection:'column', gap:2 }}>
+            {filteredForPick.map(s => (
+              <label key={s.id} className="scope-item">
+                <input type="checkbox" checked={gameFilter.selectedIds.includes(s.id)} onChange={() => toggleId(s.id)} />
+                <span style={{ fontSize:12, color:'var(--text-primary)', lineHeight:1.4, flex:1 }}>{s.name}</span>
+                <span style={{ fontSize:10, color:'var(--text-tertiary)' }}>{s.topic}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── WRITE-OUT MODE ────────────────────────────────────────────
+const WO_FIELDS = [
+  { key:'context',    label:'Context',    ph:'What was the background/context of the study?' },
+  { key:'aim',        label:'Aim',        ph:'What was the aim/purpose?' },
+  { key:'procedure',  label:'Procedure',  ph:'How was the study carried out? (participants, design, method…)' },
+  { key:'results',    label:'Results',    ph:'What were the key findings?' },
+  { key:'conclusion', label:'Conclusion', ph:'What did the results show/mean?' },
+  { key:'strengths',  label:'Strengths',  ph:'List key methodological strengths…' },
+  { key:'weaknesses', label:'Weaknesses', ph:'List key limitations/weaknesses…' },
+];
+
+function WriteOutMode({ studyPool, onBack }) {
+  const randStudy = () => studyPool[Math.floor(Math.random() * studyPool.length)];
+  const [study, setStudy] = useState(randStudy);
+  const [answers, setAnswers] = useState({});
+  const [results, setResults] = useState(null);
+  const [showField, setShowField] = useState({});
+
+  const newStudy = () => { setStudy(randStudy()); setAnswers({}); setResults(null); setShowField({}); };
+  const submit = () => setResults(markWriteOut(answers, study));
+
+  const scoreColor = s => s >= 70 ? 'var(--success)' : s >= 40 ? 'var(--warning)' : 'var(--danger)';
+  const scoreBg    = s => s >= 70 ? 'var(--success-muted)' : s >= 40 ? 'var(--warning-muted)' : 'var(--danger-muted)';
+
+  if (!study) return (
+    <div style={{ textAlign:'center', padding:60, color:'var(--text-secondary)' }}>
+      No studies in pool. Adjust the scope filter first.
+      <br/>
+      <button onClick={onBack} style={{ marginTop:16, padding:'10px 20px', borderRadius:'var(--radius-sm)', background:'var(--accent-muted)', color:'var(--accent)', border:'none', cursor:'pointer', fontWeight:600 }}>← Back</button>
+    </div>
+  );
+
+  return (
+    <div style={{ maxWidth:720, margin:'0 auto' }}>
+      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:20 }}>
+        <button onClick={onBack}
+          style={{ padding:'8px 16px', borderRadius:'var(--radius-sm)', border:'1px solid var(--border)', background:'var(--bg-card)', color:'var(--text-secondary)', fontSize:13, cursor:'pointer', fontWeight:500 }}>
+          ← Back
+        </button>
+        <button onClick={newStudy}
+          style={{ padding:'8px 16px', borderRadius:'var(--radius-sm)', background:'var(--accent-muted)', color:'var(--accent)', border:'none', cursor:'pointer', fontSize:13, fontWeight:600 }}>
+          New Study
+        </button>
+      </div>
+
+      <div style={{ background:'var(--bg-card)', border:'2px solid var(--accent)', borderRadius:'var(--radius-lg)', padding:'22px 26px', marginBottom:22, textAlign:'center', boxShadow:'var(--shadow-md)' }}>
+        <div style={{ fontSize:10, fontWeight:700, color:'var(--text-tertiary)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:10 }}>Write Everything You Know About</div>
+        <h2 style={{ fontSize:20, fontWeight:700, color:'var(--text-primary)', fontFamily:"'Plus Jakarta Sans',sans-serif", lineHeight:1.4, margin:0 }}>{study.name}</h2>
+        <div style={{ marginTop:8, fontSize:12, color:'var(--text-secondary)' }}>{study.topic}</div>
+      </div>
+
+      {!results ? (
+        <div>
+          {WO_FIELDS.map(f => (
+            <div key={f.key} style={{ marginBottom:14 }}>
+              <label style={{ display:'block', fontSize:11, fontWeight:700, color:'var(--text-secondary)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:5 }}>{f.label}</label>
+              <textarea className="writeout-ta" placeholder={f.ph}
+                value={answers[f.key] || ''}
+                onChange={e => setAnswers(a => ({...a, [f.key]: e.target.value}))} />
+            </div>
+          ))}
+          <div style={{ textAlign:'center', marginTop:10 }}>
+            <button onClick={submit}
+              style={{ padding:'13px 36px', background:'var(--accent)', color:'var(--text-inverse)', border:'none', borderRadius:'var(--radius-md)', fontSize:14, fontWeight:700, cursor:'pointer', boxShadow:'var(--shadow-md)', fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
+              Mark My Answers
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-lg)', padding:'18px 22px', marginBottom:18, textAlign:'center', boxShadow:'var(--shadow-sm)' }}>
+            <div style={{ fontSize:10, fontWeight:700, color:'var(--text-tertiary)', textTransform:'uppercase', letterSpacing:'0.06em', marginBottom:6 }}>Overall Score</div>
+            <div style={{ fontSize:48, fontWeight:800, color:scoreColor(results.avgScore), fontFamily:"'Plus Jakarta Sans',sans-serif", lineHeight:1 }}>{results.avgScore}%</div>
+            <div style={{ maxWidth:260, margin:'12px auto 0' }}>
+              <div className="progress-bar-track">
+                <div className="progress-bar-fill" style={{ width:results.avgScore+'%', background:scoreColor(results.avgScore) }} />
+              </div>
+            </div>
+            <div style={{ marginTop:10, fontSize:13, color:'var(--text-secondary)' }}>
+              {results.avgScore >= 80 ? 'Outstanding recall — exam-ready!' :
+               results.avgScore >= 60 ? 'Good effort — review the missed terms below.' :
+               results.avgScore >= 40 ? 'Fair attempt — keep practising the details.' :
+               'Keep studying — try again after reviewing!'}
+            </div>
+          </div>
+
+          {results.fields.map(f => {
+            const m = results.marks[f.key];
+            const expanded = showField[f.key];
+            return (
+              <div key={f.key} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', marginBottom:10, overflow:'hidden', boxShadow:'var(--shadow-sm)' }}>
+                <div style={{ padding:'12px 16px', display:'flex', alignItems:'center', gap:12 }}>
+                  <div style={{ minWidth:38, height:38, borderRadius:'var(--radius-sm)', background:scoreBg(m.score), display:'flex', alignItems:'center', justifyContent:'center', fontWeight:800, fontSize:13, color:scoreColor(m.score), fontFamily:"'Plus Jakarta Sans',sans-serif", flexShrink:0 }}>
+                    {m.score}
+                  </div>
+                  <div style={{ flex:1, minWidth:0 }}>
+                    <div style={{ fontSize:13, fontWeight:700, color:'var(--text-primary)', marginBottom:5 }}>{m.label}</div>
+                    <div style={{ display:'flex', flexWrap:'wrap', gap:4 }}>
+                      {m.hits.slice(0,8).map(h => (
+                        <span key={h} style={{ fontSize:10, padding:'2px 7px', borderRadius:'var(--radius-full)', background:'var(--success-muted)', color:'var(--success)', fontWeight:600 }}>✓ {h}</span>
+                      ))}
+                      {m.misses.slice(0,8).map(h => (
+                        <span key={h} style={{ fontSize:10, padding:'2px 7px', borderRadius:'var(--radius-full)', background:'var(--danger-muted)', color:'var(--danger)', fontWeight:600 }}>✗ {h}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <button onClick={() => setShowField(s => ({...s, [f.key]: !s[f.key]}))}
+                    style={{ fontSize:11, padding:'5px 10px', borderRadius:'var(--radius-sm)', border:'1px solid var(--border)', background:'transparent', color:'var(--text-secondary)', cursor:'pointer', whiteSpace:'nowrap', flexShrink:0 }}>
+                    {expanded ? 'Hide' : 'Show Answer'}
+                  </button>
+                </div>
+                {expanded && (
+                  <div style={{ padding:'0 16px 14px', borderTop:'1px solid var(--border)' }}>
+                    <div style={{ fontSize:10, fontWeight:700, color:'var(--text-tertiary)', textTransform:'uppercase', letterSpacing:'0.05em', margin:'10px 0 5px' }}>Correct Answer</div>
+                    <p style={{ fontSize:13, color:'var(--text-secondary)', lineHeight:1.75, margin:0 }}>{m.actualText}</p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          <div style={{ display:'flex', gap:10, marginTop:14, justifyContent:'center', flexWrap:'wrap' }}>
+            <button onClick={newStudy}
+              style={{ padding:'11px 26px', background:'var(--accent)', color:'var(--text-inverse)', border:'none', borderRadius:'var(--radius-md)', fontSize:13, fontWeight:700, cursor:'pointer', fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
+              Try Another Study
+            </button>
+            <button onClick={() => { setResults(null); setAnswers({}); }}
+              style={{ padding:'11px 26px', background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', color:'var(--text-primary)', fontSize:13, fontWeight:600, cursor:'pointer' }}>
+              Retry Same Study
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── S-FIELD ───────────────────────────────────────────────────
+function SField({ label, color, text }) {
+  if (!text) return null;
+  const displayText = Array.isArray(text) ? text.join(' ') : text;
+  return (
+    <div style={{ marginTop:14 }}>
+      <span style={{ fontSize:11, fontWeight:700, color, textTransform:'uppercase', letterSpacing:'0.05em' }}>{label}</span>
+      <p style={{ margin:'5px 0 0', fontSize:13, color:'var(--text-secondary)', lineHeight:1.75 }}>{displayText}</p>
+    </div>
+  );
+}
+
+// ── ESSAY CARD ────────────────────────────────────────────────
+function EssayCard({ essay, onDelete }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', overflow:'hidden', boxShadow:'var(--shadow-sm)' }}>
+      <div onClick={() => setOpen(o => !o)} style={{ padding:'13px 16px', display:'flex', justifyContent:'space-between', alignItems:'center', cursor:'pointer' }}>
+        <div style={{ display:'flex', alignItems:'center', gap:10, minWidth:0 }}>
+          <span style={{ padding:'2px 8px', background: essay.type === 'ERQ' ? 'var(--accent-muted)' : 'var(--success-muted)', border:'1px solid var(--border)', borderRadius:5, fontSize:10, fontWeight:700, color: essay.type === 'ERQ' ? 'var(--accent)' : 'var(--success)', flexShrink:0 }}>{essay.type}</span>
+          <span style={{ fontSize:13, color:'var(--text-primary)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{essay.question}</span>
+        </div>
+        <span style={{ color:'var(--text-tertiary)', fontSize:11, transition:'transform 0.2s', transform: open ? 'rotate(180deg)' : 'rotate(0)', display:'inline-block', flexShrink:0, marginLeft:8 }}>▼</span>
+      </div>
+      {open && (
+        <div style={{ padding:'0 16px 16px', borderTop:'1px solid var(--border)' }}>
+          <pre style={{ margin:'12px 0 0', fontSize:13, fontFamily:"'Inter',sans-serif", color:'var(--text-secondary)', lineHeight:1.85, whiteSpace:'pre-wrap', wordBreak:'break-word' }}>
+            {essay.answer || <span style={{ color:'var(--text-tertiary)' }}>No answer saved.</span>}
+          </pre>
+          <button onClick={onDelete} style={{ marginTop:12, padding:'5px 12px', background:'transparent', border:'1px solid var(--danger)', borderRadius:5, color:'var(--danger)', cursor:'pointer', fontSize:11 }}>Delete</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── MAIN APP ──────────────────────────────────────────────────
+const THEMES = ['cobalt-sky','midnight-ember','soft-focus','deep-focus'];
+const THEME_LABELS = {
+  'cobalt-sky':      'Cobalt Sky \u2600\ufe0f',
+  'midnight-ember':  'Midnight Ember \ud83c\udf19',
+  'soft-focus':      'Soft Focus \ud83c\udf3f',
+  'deep-focus':      'Deep Focus \u26a1',
 };
 
-// ─────────────────────────────────────────────────────────────────────
-// MAIN APP
-// ─────────────────────────────────────────────────────────────────────
 function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("ibpsych_theme") || "light");
-  const [activeTab, setActiveTab] = useState("studies");
-  const [studyTopic, setStudyTopic] = useState("biological");
+  const [theme, setTheme] = useState(() => localStorage.getItem('ibpsych_theme') || 'cobalt-sky');
+  const [activeTab, setActiveTab] = useState('studies');
+  const [studyTopic, setStudyTopic] = useState('biological');
   const [openStudyId, setOpenStudyId] = useState(null);
-  const [essays, setEssays] = useState(() => {
-    try { const saved = localStorage.getItem("ibpsych_essays"); return saved ? JSON.parse(saved) : []; }
-    catch { return []; }
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filterTopic, setFilterTopic] = useState('all');
+  const [contentTopic, setContentTopic] = useState('biological');
+  const [openContentIdx, setOpenContentIdx] = useState(null);
+  const [rmTab, setRmTab] = useState('quantitative');
+  const [showThemeMenu, setShowThemeMenu] = useState(false);
+  const [removedStudies, setRemovedStudies] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ibpsych_removed') || '[]'); } catch { return []; }
   });
+  const [showRemoved, setShowRemoved] = useState(false);
+  const [essays, setEssays] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('ibpsych_essays') || '[]'); } catch { return []; }
+  });
+  const [essayForm, setEssayForm] = useState({ type:'ERQ', question:'', answer:'' });
   const [visitedStudies, setVisitedStudies] = useState(() => {
-    try { const saved = localStorage.getItem("ibpsych_visited_studies"); return saved ? JSON.parse(saved) : []; }
-    catch { return []; }
+    try { return JSON.parse(localStorage.getItem('ibpsych_visited_studies') || '[]'); } catch { return []; }
   });
   const [studyResponse, setStudyResponse] = useState(() => {
-    try { const saved = localStorage.getItem("ibpsych_study_response"); return saved ? JSON.parse(saved) : {}; }
-    catch { return {}; }
+    try { return JSON.parse(localStorage.getItem('ibpsych_study_response') || '{}'); } catch { return {}; }
   });
   const [studyFeedback, setStudyFeedback] = useState({});
-  const [essayForm, setEssayForm] = useState({ type: "ERQ", question: "", answer: "" });
-
-  // Persist essays to localStorage whenever they change
-  useEffect(() => {
-    try { localStorage.setItem("ibpsych_essays", JSON.stringify(essays)); }
-    catch (e) { console.warn("Could not save essays:", e); }
-  }, [essays]);
-  useEffect(() => {
-    try { localStorage.setItem("ibpsych_visited_studies", JSON.stringify(visitedStudies)); }
-    catch (e) { console.warn("Could not save visited studies:", e); }
-  }, [visitedStudies]);
-  useEffect(() => {
-    try { localStorage.setItem("ibpsych_study_response", JSON.stringify(studyResponse)); }
-    catch (e) { console.warn("Could not save study responses:", e); }
-  }, [studyResponse]);
-  useEffect(() => {
-    try { localStorage.setItem("ibpsych_theme", theme); }
-    catch (e) { console.warn("Could not save theme:", e); }
-    if (theme === "dark") {
-      document.body.style.background = "linear-gradient(145deg, #2c0f18, #5f1624)";
-      document.body.style.color = "#ffd8e2";
-    } else {
-      document.body.style.background = "linear-gradient(145deg, #e4f1ff, #c5ddff)";
-      document.body.style.color = "#102347";
-    }
-  }, [theme]);
-  const [gameState, setGameState] = useState({ mode: "menu", score: 0, streak: 0, current: null, answered: null, total: 0, correct: 0 });
-  const [rmTab, setRmTab] = useState("quantitative");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filterTopic, setFilterTopic] = useState("all");
-  const [contentTopic, setContentTopic] = useState("biological");
-  const [openContentIdx, setOpenContentIdx] = useState(null);
+  const [gameFilter, setGameFilter] = useState({ scope:'all', approach:'biological', selectedIds:[] });
+  const [gameState, setGameState] = useState({ mode:'menu', score:0, streak:0, current:null, answered:null, total:0, correct:0 });
   const [flashcardIdx, setFlashcardIdx] = useState(0);
   const [flashcardFlipped, setFlashcardFlipped] = useState(false);
   const [flashcardPool, setFlashcardPool] = useState([]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('ibpsych_theme', theme); } catch {}
+  }, [theme]);
+  useEffect(() => { try { localStorage.setItem('ibpsych_essays', JSON.stringify(essays)); } catch {} }, [essays]);
+  useEffect(() => { try { localStorage.setItem('ibpsych_visited_studies', JSON.stringify(visitedStudies)); } catch {} }, [visitedStudies]);
+  useEffect(() => { try { localStorage.setItem('ibpsych_study_response', JSON.stringify(studyResponse)); } catch {} }, [studyResponse]);
+  useEffect(() => { try { localStorage.setItem('ibpsych_removed', JSON.stringify(removedStudies)); } catch {} }, [removedStudies]);
+
+  // Close theme menu on outside click
+  useEffect(() => {
+    if (!showThemeMenu) return;
+    const close = () => setShowThemeMenu(false);
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [showThemeMenu]);
+
   const allStudies = Object.values(studies).flat();
-  const studyCounts = Object.fromEntries(Object.entries(studies).map(([k,v]) => [k, v.length]));
-  const palette = theme === "dark" ? darkT : T;
-  const acc = topicAccents[studyTopic] || palette.teal;
+  const activeStudies = allStudies.filter(s => !removedStudies.includes(s.id));
 
-  const initFlashcards = () => { setFlashcardPool(allStudies.sort(() => 0.5 - Math.random())); setFlashcardIdx(0); setFlashcardFlipped(false); };
+  const getGamePool = () => {
+    if (gameFilter.scope === 'approach')
+      return (studies[gameFilter.approach] || []).filter(s => !removedStudies.includes(s.id));
+    if (gameFilter.scope === 'selected')
+      return allStudies.filter(s => gameFilter.selectedIds.includes(s.id) && !removedStudies.includes(s.id));
+    return activeStudies;
+  };
 
-  const generateQuestion = (mode) => {
-    if (mode === "definitions") return generateDefinitionQuestion();
-    const pool = allStudies;
-    const study = pool[Math.floor(Math.random() * pool.length)];
-    const distractors = pool.filter(s => s.id !== study.id).sort(() => 0.5 - Math.random()).slice(0, 3);
-    const getR = s => (s.results || "").slice(0, 110) + "…";
-    if (mode === "match") {
-      return { prompt: getR(study), answer: study.name, options: [...distractors.map(s => s.name), study.name].sort(() => 0.5 - Math.random()), study };
-    } else if (mode === "content") {
+  const studyKeywordGroups = [
+    { label:'Context',    keys:['context','background','setting','framework','theoretical','environment'] },
+    { label:'Aim',        keys:['aim','purpose','objective','hypothesis','investigate','goal'] },
+    { label:'Procedure',  keys:['procedure','method','participants','sample','design','experiment','task'] },
+    { label:'Results',    keys:['result','finding','significant','increase','decrease','mean','correlation'] },
+    { label:'Conclusion', keys:['conclusion','suggests','indicates','supports','shows','therefore'] },
+    { label:'Strengths',  keys:['strength','valid','reliability','control','replicability','ecological'] },
+    { label:'Weaknesses', keys:['weakness','limitation','bias','ethic','external validity','generalisation'] },
+  ];
+
+  const evaluateStudySummary = (text) => {
+    const lower = (text || '').toLowerCase();
+    const data = studyKeywordGroups.map(g => ({ label:g.label, matched: g.keys.some(k => lower.includes(k)) }));
+    const cnt = data.filter(g => g.matched).length;
+    const message = cnt >= 6 ? 'Excellent coverage!' : cnt >= 4 ? 'Good progress — add a couple more concepts.' : 'Add more key study concepts for a complete summary.';
+    return { data, matchedCount:cnt, message };
+  };
+
+  const handleStudyResponseUpdate = (studyId, value) => {
+    setStudyResponse(prev => ({...prev, [studyId]: value}));
+    setStudyFeedback(prev => ({...prev, [studyId]: evaluateStudySummary(value)}));
+  };
+
+  const toggleStudy = (id) => {
+    setOpenStudyId(prev => prev === id ? null : id);
+    setVisitedStudies(prev => prev.includes(id) ? prev : [...prev, id]);
+  };
+
+  const removeStudy = (id, e) => {
+    e.stopPropagation();
+    setRemovedStudies(prev => [...prev, id]);
+    if (openStudyId === id) setOpenStudyId(null);
+  };
+
+  const restoreStudy = (id) => setRemovedStudies(prev => prev.filter(x => x !== id));
+
+  const generateQuestion = (mode, pool) => {
+    const gamePool = pool || getGamePool();
+    if (!gamePool || !gamePool.length) return null;
+    if (mode === 'definitions') return generateDefinitionQuestion();
+    if (mode === 'content') {
       const q = generateContentQuestion(contentData);
-      return q || generateQuestion("recall");
-    } else {
-      return { prompt: study.name, answer: getR(study), options: [...distractors.map(getR), getR(study)].sort(() => 0.5 - Math.random()), study };
+      return q ? {...q, prompt: q.question} : generateQuestion('recall', gamePool);
     }
+    const study = gamePool[Math.floor(Math.random() * gamePool.length)];
+    const distractors = gamePool.filter(s => s.id !== study.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+    const getR = s => (s.results || '').slice(0, 110) + '…';
+    if (mode === 'match')
+      return { prompt:getR(study), answer:study.name, options:[...distractors.map(s=>s.name), study.name].sort(()=>0.5-Math.random()), study };
+    return { prompt:study.name, answer:getR(study), options:[...distractors.map(getR), getR(study)].sort(()=>0.5-Math.random()), study };
   };
 
   const startGame = (mode) => {
-    if (mode === "flashcards") { initFlashcards(); setGameState({ mode: "flashcards", score: 0, streak: 0, current: null, answered: null, total: 0, correct: 0 }); return; }
-    setGameState({ mode, score: 0, streak: 0, current: generateQuestion(mode), answered: null, total: 0, correct: 0 });
+    const pool = getGamePool();
+    if (mode === 'flashcards') {
+      setFlashcardPool([...pool].sort(() => 0.5 - Math.random()));
+      setFlashcardIdx(0); setFlashcardFlipped(false);
+      setGameState({ mode:'flashcards', score:0, streak:0, current:null, answered:null, total:0, correct:0 });
+      return;
+    }
+    if (mode === 'writeout') {
+      setGameState({ mode:'writeout', score:0, streak:0, current:null, answered:null, total:0, correct:0 });
+      return;
+    }
+    const q = generateQuestion(mode, pool);
+    if (!q) return;
+    setGameState({ mode, score:0, streak:0, current:q, answered:null, total:0, correct:0 });
   };
 
   const handleAnswer = (choice) => {
     if (gameState.answered !== null) return;
     const correct = choice === gameState.current.answer;
-    setGameState(g => ({ ...g, answered: choice, score: correct ? g.score + 10 + g.streak * 2 : g.score, streak: correct ? g.streak + 1 : 0, correct: g.correct + (correct ? 1 : 0), total: g.total + 1 }));
+    setGameState(g => ({...g, answered:choice, score: correct ? g.score + 10 + g.streak * 2 : g.score, streak: correct ? g.streak + 1 : 0, correct: g.correct + (correct ? 1 : 0), total: g.total + 1}));
   };
 
-  const nextQuestion = () => setGameState(g => ({ ...g, current: generateQuestion(g.mode), answered: null }));
+  const nextQuestion = () => setGameState(g => ({...g, current: generateQuestion(g.mode), answered:null}));
 
-  const toggleStudy = (id) => {
-    setOpenStudyId(prev => (prev === id ? null : id));
-    setVisitedStudies(prev => (prev.includes(id) ? prev : [...prev, id]));
-  };
-
-  const studyKeywordGroups = [
-    { label: 'Context', keys: ['context', 'background', 'setting', 'framework', 'theoretical', 'environment'] },
-    { label: 'Aim', keys: ['aim', 'purpose', 'objective', 'hypothesis', 'investigate', 'goal'] },
-    { label: 'Procedure', keys: ['procedure', 'method', 'participants', 'sample', 'design', 'experiment', 'task'] },
-    { label: 'Results', keys: ['result', 'finding', 'significant', 'increase', 'decrease', 'mean', 'correlation'] },
-    { label: 'Conclusion', keys: ['conclusion', 'suggests', 'indicates', 'supports', 'shows', 'therefore'] },
-    { label: 'Strengths', keys: ['strength', 'valid', 'reliability', 'control', 'replicability', 'ecological'] },
-    { label: 'Weaknesses', keys: ['weakness', 'limitation', 'bias', 'ethic', 'external validity', 'generalisation'] },
-  ];
-
-  const evaluateStudySummary = (text) => {
-    const lower = (text || '').toLowerCase();
-    const data = studyKeywordGroups.map(group => {
-      const matched = group.keys.some(k => lower.includes(k));
-      return { label: group.label, matched };
-    });
-    const matchedCount = data.filter(g => g.matched).length;
-    let message = `You covered ${matchedCount} of ${studyKeywordGroups.length} core concept groups.`;
-    if (matchedCount >= 6) message = 'Excellent coverage of study concepts!';
-    else if (matchedCount >= 4) message = 'Good progress; try adding a couple more concepts.';
-    else message = 'Add more key study concepts for a complete summary.';
-
-    return { data, matchedCount, message };
-  };
-
-  const handleStudyResponseUpdate = (studyId, value) => {
-    setStudyResponse(prev => ({ ...prev, [studyId]: value }));
-    setStudyFeedback(prev => ({ ...prev, [studyId]: evaluateStudySummary(value) }));
-  };
-
-  const topicsForCurrent = [...new Set((studies[studyTopic] || []).map(s => s.topic))];
-  const filteredStudies = (studies[studyTopic] || []).filter(s => {
+  const topicsForCurrent = [...new Set((studies[studyTopic]||[]).map(s => s.topic))];
+  const filteredStudies = (studies[studyTopic]||[]).filter(s => {
+    if (showRemoved) return removedStudies.includes(s.id);
+    if (removedStudies.includes(s.id)) return false;
     const q = searchTerm.toLowerCase();
-    const ms = !q || s.name.toLowerCase().includes(q) || (s.results||"").toLowerCase().includes(q) || (s.aim||"").toLowerCase().includes(q) || (s.useFor||"").toLowerCase().includes(q);
-    return ms && (filterTopic === "all" || s.topic === filterTopic);
+    return (!q || s.name.toLowerCase().includes(q) || (s.results||'').toLowerCase().includes(q) || (s.aim||'').toLowerCase().includes(q) || (s.useFor||'').toLowerCase().includes(q))
+      && (filterTopic === 'all' || s.topic === filterTopic);
   });
 
-  const tabs = [
-    { id: "studies", label: "Studies", icon: "📚" },
-    { id: "content", label: "Revision", icon: "📖" },
-    { id: "research", label: "Methods", icon: "🔬" },
-    { id: "essays", label: "Essays", icon: "✍️" },
-    { id: "game", label: "Games", icon: "🎮" },
-  ];
-  const rmTabs = ["quantitative","qualitative","sampling","validity","ethics","keyTerms"];
-  const rmLabels = { quantitative:"Quantitative", qualitative:"Qualitative", sampling:"Sampling", validity:"Validity Types", ethics:"Ethics", keyTerms:"Key Terms" };
-  const rmColors = { quantitative:T.teal, qualitative:T.purple, sampling:'#fbbf24', validity:T.pink, ethics:T.coral, keyTerms:'#38bdf8' };
+  const studyCounts = Object.fromEntries(Object.entries(studies).map(([k,v]) => [k, v.filter(s => !removedStudies.includes(s.id)).length]));
+  const removedInTopic = (studies[studyTopic]||[]).filter(s => removedStudies.includes(s.id)).length;
+  const acc = topicAccents[studyTopic] || 'var(--accent)';
 
-  // ── STYLES ──
-  const S = {
-    page: { minHeight: "100vh", background: palette.bg, color: palette.text, fontFamily: palette.body },
-    header: { position: "sticky", top: 0, zIndex: 999, background: theme === "dark" ? "#29141d" : "#ffffff", borderBottom: `1px solid ${palette.border}`, padding: "18px 24px", boxShadow: "0 4px 22px rgba(43,62,90,.12)" },
-    headerInner: { maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap" },
-    h1: { margin: "0", fontSize: 30, fontWeight: 700, fontFamily: palette.heading, background: `linear-gradient(125deg, ${palette.activeTab}, ${palette.accent}, ${palette.teal})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", position: "relative", zIndex: 1000, lineHeight: 1.2 },
-    subtitle: { margin: "4px 0 0", color: palette.textDim, fontSize: 14, fontFamily: palette.body, fontWeight: 500, letterSpacing: 0.3, lineHeight: 1.5 },
-    tabBar: { display: "flex", gap: 10, overflowX: "auto", paddingBottom: 0, alignItems: "center" },
-    tab: (active) => ({ padding: "12px 20px", background: active ? palette.activeTab : palette.surface, border: `1px solid ${active ? palette.accent : palette.border}`, borderBottom: active ? `3px solid ${palette.accent}` : `1px solid ${palette.border}`, color: active ? "#fff" : palette.text, cursor: "pointer", fontSize: 15, fontFamily: palette.body, fontWeight: active ? 600 : 500, borderRadius: 8, transition: "all .2s ease", whiteSpace: "nowrap", letterSpacing: 0.2, boxShadow: active ? "0 8px 22px rgba(124,94,255,.25)" : "0 2px 8px rgba(0,0,0,.05)" }),
-    main: { maxWidth: 1120, margin: "0 auto", padding: "18px 20px 40px" },
-    pill: (active, color) => ({ padding: "9px 18px", background: active ? color : palette.surface, border: active ? "none" : `1px solid ${palette.border}`, borderRadius: 8, color: active ? "#fff" : palette.text, cursor: "pointer", fontSize: 14, fontFamily: palette.body, fontWeight: 600, transition: "all 0.2s ease", letterSpacing: 0.2, boxShadow: active ? `0 10px 25px ${color}40` : "none" }),
-    card: (open, color) => ({ background: open ? `${color}15` : palette.surface, border: `1px solid ${open ? color + '55' : palette.border}`, borderRadius: 12, overflow: "hidden", transition: "all .24s ease", boxShadow: open ? `0 18px 42px rgba(47,65,102,.13)` : "0 6px 18px rgba(43,66,110,.06)", zIndex: open ? 2 : 1 }),
-    input: { padding: "12px 16px", background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 8, color: palette.text, fontSize: 15, fontFamily: palette.body, outline: "none", lineHeight: "1.6", transition: "border-color .2s ease, box-shadow .2s ease" },
-    methodCard: (color) => ({ background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 16, padding: 20, borderLeft: `4px solid ${color}`, boxShadow: "0 8px 24px rgba(42,67,108,.08)" }),
-  };
+  const rmColors2 = { quantitative:'#5eead4', qualitative:'#a78bfa', sampling:'#fbbf24', validity:'#fb7185', ethics:'#f97316', keyTerms:'#38bdf8' };
+  const rmLabels2 = { quantitative:'Quantitative', qualitative:'Qualitative', sampling:'Sampling', validity:'Validity Types', ethics:'Ethics', keyTerms:'Key Terms' };
+  const rmTabsList = ['quantitative','qualitative','sampling','validity','ethics','keyTerms'];
 
   return (
-    <div style={S.page}>
-      {/* ── HEADER ── */}
-      <div style={S.header}>
-        <div style={S.headerInner}>
-          <h1 style={S.h1}>IB Psychology HL</h1>
-          <button onClick={() => setTheme(prev => prev === "dark" ? "light" : "dark")}
-            style={{
-              marginBottom: 12,
-              padding: "7px 14px",
-              borderRadius: 999,
-              border: `1px solid ${palette.border}`,
-              background: palette.surface,
-              color: palette.text,
-              cursor: "pointer",
-              fontSize: 12,
-              fontFamily: palette.body,
-              fontWeight: 600,
-              transition: "all .2s ease"
-            }}
-          >Theme: {theme === "dark" ? "Dark" : "Light"}</button>
-          <div style={S.tabBar}>
-            {tabs.map(t => (
-              <button key={t.id} className="modern-tab" onClick={() => setActiveTab(t.id)} style={S.tab(activeTab === t.id)}>
-                <span style={{ marginRight: 6 }}>{t.icon}</span>{t.label}
+    <div style={{ minHeight:'100vh', background:'var(--bg-secondary)', color:'var(--text-primary)' }}>
+
+      {/* ── NAVBAR ── */}
+      <header style={{ position:'sticky', top:0, zIndex:999, background:'var(--bg-navbar)', borderBottom:'1px solid var(--navbar-border)', boxShadow:'var(--shadow-sm)', padding:'0 20px' }}>
+        <div style={{ maxWidth:1140, margin:'0 auto', display:'flex', alignItems:'center', gap:12, height:56 }}>
+          <div style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:800, fontSize:16, color:'var(--accent)', letterSpacing:'-0.03em', flexShrink:0 }}>
+            IB Psych HL
+          </div>
+          <nav style={{ display:'flex', gap:2, flex:1, overflowX:'auto' }}>
+            {[{id:'studies',label:'Studies',icon:'📚'},{id:'content',label:'Revision',icon:'📖'},{id:'research',label:'Methods',icon:'🔬'},{id:'essays',label:'Essays',icon:'✍️'},{id:'game',label:'Games',icon:'🎮'}].map(t => (
+              <button key={t.id} onClick={() => setActiveTab(t.id)}
+                style={{ padding:'6px 13px', borderRadius:'var(--radius-sm)', border:'none', background: activeTab === t.id ? 'var(--accent-muted)' : 'transparent', color: activeTab === t.id ? 'var(--accent)' : 'var(--text-secondary)', fontWeight: activeTab === t.id ? 700 : 500, fontSize:13, cursor:'pointer', whiteSpace:'nowrap', transition:'all 0.15s', display:'flex', alignItems:'center', gap:5 }}>
+                <span>{t.icon}</span>{t.label}
               </button>
             ))}
+          </nav>
+          <div style={{ position:'relative', flexShrink:0 }}>
+            <button onClick={e => { e.stopPropagation(); setShowThemeMenu(v => !v); }}
+              style={{ padding:'6px 12px', borderRadius:'var(--radius-sm)', border:'1px solid var(--border)', background:'var(--bg-card)', color:'var(--text-secondary)', fontSize:12, cursor:'pointer', fontWeight:600 }}>
+              🎨 Theme
+            </button>
+            {showThemeMenu && (
+              <div style={{ position:'absolute', top:'100%', right:0, marginTop:6, background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', boxShadow:'var(--shadow-lg)', padding:'6px', minWidth:175, zIndex:1000 }}>
+                {THEMES.map(t => (
+                  <button key={t} onClick={() => { setTheme(t); setShowThemeMenu(false); }}
+                    style={{ display:'block', width:'100%', textAlign:'left', padding:'9px 12px', borderRadius:'var(--radius-sm)', border:'none', background: theme === t ? 'var(--accent-muted)' : 'transparent', color: theme === t ? 'var(--accent)' : 'var(--text-primary)', fontSize:12, fontWeight: theme === t ? 700 : 400, cursor:'pointer', transition:'background 0.15s' }}>
+                    {THEME_LABELS[t]}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
-      </div>
+      </header>
 
-      <div style={S.main}>
+      {/* ── MAIN ── */}
+      <main style={{ maxWidth:1140, margin:'0 auto', padding:'26px 20px 60px' }}>
 
-        {/* ══════ STUDIES ══════ */}
-        {activeTab === "studies" && (
+        {/* ════ STUDIES ════ */}
+        {activeTab === 'studies' && (
           <div className="fade-in">
-            <div style={{ display: "flex", gap: 8, marginBottom: 18, flexWrap: "wrap" }}>
+            <div style={{ marginBottom:22 }}>
+              <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.4rem', fontWeight:800, marginBottom:3, letterSpacing:'-0.02em' }}>Studies</h1>
+              <p style={{ color:'var(--text-secondary)', fontSize:'0.875rem' }}>{activeStudies.length} active studies across all approaches</p>
+            </div>
+
+            <div style={{ display:'flex', gap:8, marginBottom:14, flexWrap:'wrap' }}>
               {Object.keys(studies).map(topic => (
-                <button key={topic} onClick={() => { setStudyTopic(topic); setFilterTopic("all"); setOpenStudyId(null); setSearchTerm(""); }}
-                  style={S.pill(studyTopic === topic, topicAccents[topic])}>
-                  {topic.charAt(0).toUpperCase() + topic.slice(1)} ({studyCounts[topic]})
+                <button key={topic} onClick={() => { setStudyTopic(topic); setFilterTopic('all'); setOpenStudyId(null); setSearchTerm(''); setShowRemoved(false); }}
+                  style={{ padding:'7px 15px', borderRadius:'var(--radius-full)', border:'1.5px solid', borderColor: studyTopic === topic ? topicAccents[topic] : 'var(--border)', background: studyTopic === topic ? topicAccents[topic]+'22' : 'var(--bg-card)', color: studyTopic === topic ? topicAccents[topic] : 'var(--text-secondary)', fontWeight: studyTopic === topic ? 700 : 500, fontSize:13, cursor:'pointer', transition:'all 0.15s', textTransform:'capitalize' }}>
+                  {topic} ({studyCounts[topic]})
                 </button>
               ))}
             </div>
-            <div style={{ display: "flex", gap: 10, marginBottom: 20, flexWrap: "wrap" }}>
-              <input placeholder="🔍  Search studies…" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} style={{ ...S.input, flex: 1, minWidth: 220 }} />
-              <select value={filterTopic} onChange={e => setFilterTopic(e.target.value)} style={{ ...S.input, color: T.textMuted, cursor: "pointer", minWidth: 140 }}>
+
+            <div style={{ display:'flex', gap:9, marginBottom:12, flexWrap:'wrap' }}>
+              <input placeholder="Search studies…" value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
+                style={{ flex:1, minWidth:180, padding:'9px 13px', background:'var(--bg-input)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-primary)', fontSize:13, outline:'none' }} />
+              <select value={filterTopic} onChange={e => setFilterTopic(e.target.value)}
+                style={{ padding:'9px 13px', background:'var(--bg-input)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-secondary)', fontSize:13, cursor:'pointer', minWidth:130 }}>
                 <option value="all">All Topics</option>
                 {topicsForCurrent.map(t => <option key={t} value={t}>{t}</option>)}
               </select>
             </div>
-            <p style={{ margin: "0 0 14px", fontSize: 12, color: T.textDim, fontFamily: T.body }}>{filteredStudies.length} of {studyCounts[studyTopic]} studies</p>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+
+            <div style={{ display:'flex', gap:8, marginBottom:14, alignItems:'center', flexWrap:'wrap' }}>
+              <button onClick={() => setShowRemoved(false)}
+                style={{ padding:'5px 13px', borderRadius:'var(--radius-full)', border:'1.5px solid', borderColor: !showRemoved ? 'var(--accent)' : 'var(--border)', background: !showRemoved ? 'var(--accent-muted)' : 'transparent', color: !showRemoved ? 'var(--accent)' : 'var(--text-secondary)', fontSize:12, fontWeight: !showRemoved ? 700 : 500, cursor:'pointer', transition:'all 0.15s' }}>
+                Active ({studyCounts[studyTopic]})
+              </button>
+              {removedInTopic > 0 && (
+                <button onClick={() => setShowRemoved(true)}
+                  style={{ padding:'5px 13px', borderRadius:'var(--radius-full)', border:'1.5px solid', borderColor: showRemoved ? 'var(--danger)' : 'var(--border)', background: showRemoved ? 'var(--danger-muted)' : 'transparent', color: showRemoved ? 'var(--danger)' : 'var(--text-secondary)', fontSize:12, fontWeight: showRemoved ? 700 : 500, cursor:'pointer', transition:'all 0.15s' }}>
+                  Removed ({removedInTopic})
+                </button>
+              )}
+              <span style={{ fontSize:12, color:'var(--text-tertiary)' }}>{filteredStudies.length} shown</span>
+            </div>
+
+            <div style={{ display:'flex', flexDirection:'column', gap:9 }}>
               {filteredStudies.map(study => {
                 const open = openStudyId === study.id;
+                const isRemoved = removedStudies.includes(study.id);
                 return (
-                  <div key={study.id} className="modern-card" style={S.card(open, acc)}>
-                    <div onClick={() => toggleStudy(study.id)} style={{ padding: "16px 20px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 14 }}>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                          <span style={{ fontSize: 10, fontFamily: palette.body, fontWeight: 600, letterSpacing: 1.2, color: acc, textTransform: "capitalize", background: `${acc}20`, padding: "4px 9px", borderRadius: 6 }}>{study.topic}</span>
-                          {visitedStudies.includes(study.id) && <span style={{ fontSize: 11, color: palette.accent, fontWeight: 600 }}>• read</span>}
+                  <div key={study.id} style={{ background:'var(--bg-card)', border:`1.5px solid ${open && !isRemoved ? acc : 'var(--border)'}`, borderRadius:'var(--radius-md)', overflow:'hidden', transition:'all 0.2s', boxShadow: open ? 'var(--shadow-md)' : 'var(--shadow-sm)', opacity: isRemoved ? 0.75 : 1 }}>
+                    <div onClick={() => !isRemoved && toggleStudy(study.id)}
+                      style={{ padding:'13px 16px', cursor: isRemoved ? 'default' : 'pointer', display:'flex', justifyContent:'space-between', alignItems:'flex-start', gap:11 }}>
+                      <div style={{ flex:1, minWidth:0 }}>
+                        <div style={{ display:'flex', gap:7, alignItems:'center', flexWrap:'wrap', marginBottom:6 }}>
+                          <span style={{ fontSize:10, fontWeight:700, letterSpacing:'0.04em', color:acc, textTransform:'capitalize', background:acc+'18', padding:'2px 7px', borderRadius:4 }}>{study.topic}</span>
+                          {visitedStudies.includes(study.id) && !isRemoved && (
+                            <span style={{ fontSize:10, color:'var(--success)', fontWeight:600, background:'var(--success-muted)', padding:'2px 6px', borderRadius:4 }}>✓ reviewed</span>
+                          )}
                         </div>
-                        <h3 style={{ margin: "8px 0 0", fontSize: 16, color: palette.text, lineHeight: 1.45, fontFamily: palette.heading, fontWeight: 600 }}>{study.name}</h3>
-                        {!open && <p style={{ margin: "5px 0 0", fontSize: 12.5, color: T.textMuted, lineHeight: 1.5 }}>{(study.aim || "").slice(0, 100)}…</p>}
+                        <h3 style={{ margin:0, fontSize:15, color:'var(--text-primary)', lineHeight:1.4, fontFamily:"'Plus Jakarta Sans',sans-serif", fontWeight:600 }}>{study.name}</h3>
+                        {!open && !isRemoved && (
+                          <p style={{ margin:'4px 0 0', fontSize:12, color:'var(--text-secondary)', lineHeight:1.5 }}>{(study.aim||'').slice(0,100)}…</p>
+                        )}
                       </div>
-                      <span style={{ fontSize: 14, color: acc, flexShrink: 0, marginTop: 4, transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }}>▼</span>
+                      <div style={{ display:'flex', gap:8, alignItems:'center', flexShrink:0, marginTop:2 }}>
+                        {!isRemoved && (
+                          <button onClick={e => removeStudy(study.id, e)} title="Remove study"
+                            style={{ width:24, height:24, borderRadius:'var(--radius-full)', border:'1px solid var(--border)', background:'transparent', color:'var(--text-tertiary)', cursor:'pointer', fontSize:14, display:'flex', alignItems:'center', justifyContent:'center', transition:'all 0.15s', lineHeight:1 }}
+                            onMouseEnter={e => { e.currentTarget.style.background='var(--danger-muted)'; e.currentTarget.style.borderColor='var(--danger)'; e.currentTarget.style.color='var(--danger)'; }}
+                            onMouseLeave={e => { e.currentTarget.style.background='transparent'; e.currentTarget.style.borderColor='var(--border)'; e.currentTarget.style.color='var(--text-tertiary)'; }}>
+                            ×
+                          </button>
+                        )}
+                        {isRemoved ? (
+                          <button onClick={() => restoreStudy(study.id)}
+                            style={{ padding:'4px 11px', borderRadius:'var(--radius-sm)', border:'1px solid var(--success)', background:'var(--success-muted)', color:'var(--success)', fontSize:11, fontWeight:700, cursor:'pointer' }}>
+                            Restore
+                          </button>
+                        ) : (
+                          <span style={{ fontSize:11, color:acc, transition:'transform 0.2s', transform: open ? 'rotate(180deg)' : 'rotate(0)', display:'inline-block' }}>▼</span>
+                        )}
+                      </div>
                     </div>
-                    {open && (
-                      <div style={{ padding: "4px 20px 20px", borderTop: `1px solid ${acc}20` }}>
-                        <SField label="Context" color={acc} text={study.context} />
-                        <SField label="Aim" color={acc} text={study.aim} />
-                        <SField label="Procedure" color={acc} text={study.procedure} />
-                        <SField label="Results" color={acc} text={study.results} />
-                        <SField label="Conclusion" color={acc} text={study.conclusion} />
-                        <div style={{ marginTop: 16 }}>
-                          <div style={{ fontSize: 11, fontFamily: T.body, fontWeight: 700, color: T.green, textTransform: "uppercase", letterSpacing: 1, marginBottom: 7 }}>Strengths</div>
-                          {(study.strengths || []).map((s, i) => <p key={i} style={{ fontSize: 13, color: T.textMuted, lineHeight: 1.7, margin: "0 0 4px", paddingLeft: 14, borderLeft: `2px solid ${T.green}30` }}>{s}</p>)}
-                        </div>
-                        <div style={{ marginTop: 14 }}>
-                          <div style={{ fontSize: 11, fontFamily: T.body, fontWeight: 700, color: T.coral, textTransform: "uppercase", letterSpacing: 1, marginBottom: 7 }}>Weaknesses</div>
-                          {(study.weaknesses || []).map((w, i) => <p key={i} style={{ fontSize: 13, color: T.textMuted, lineHeight: 1.7, margin: "0 0 4px", paddingLeft: 14, borderLeft: `2px solid ${T.coral}30` }}>{w}</p>)}
-                        </div>
-                        <div style={{ marginTop: 16, padding: "10px 14px", background: `${acc}08`, borderRadius: 8, borderLeft: `3px solid ${acc}` }}>
-                          <span style={{ fontSize: 11, fontFamily: T.body, fontWeight: 700, color: acc }}>USE FOR: </span>
-                          <span style={{ fontSize: 12.5, color: T.text, opacity: 0.85 }}>{study.useFor}</span>
-                        </div>
 
-                        <div style={{ marginTop: 20, padding: "14px", background: theme === 'dark' ? '#3f1d28' : '#f7faff', border: `1px solid ${palette.border}`, borderRadius: 10 }}>
-                          <h4 style={{ margin: 0, fontSize: 14, color: palette.text, fontFamily: palette.heading, fontWeight: 700 }}>Write your study summary here</h4>
-                          <p style={{ margin: "6px 0 10px", color: palette.textMuted, fontSize: 12 }}>Tip: include context, aim, procedure, results, conclusion, strengths, weaknesses.</p>
-                          <textarea
-                            value={studyResponse[study.id] || ''}
-                            onChange={e => handleStudyResponseUpdate(study.id, e.target.value)}
-                            placeholder="Write your study response..."
-                            style={{ width: '100%', minHeight: 110, padding: '10px 12px', borderRadius: 8, border: `1px solid ${palette.border}`, background: palette.surface, color: palette.text, fontSize: 13, fontFamily: palette.body, resize: 'vertical' }}
-                          />
+                    {open && !isRemoved && (
+                      <div style={{ padding:'2px 16px 18px', borderTop:`1px solid ${acc}22` }}>
+                        <SField label="Context"    color={acc} text={study.context} />
+                        <SField label="Aim"        color={acc} text={study.aim} />
+                        <SField label="Procedure"  color={acc} text={study.procedure} />
+                        <SField label="Results"    color={acc} text={study.results} />
+                        <SField label="Conclusion" color={acc} text={study.conclusion} />
+                        <div style={{ marginTop:14 }}>
+                          <div style={{ fontSize:10, fontWeight:700, color:'var(--success)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:6 }}>Strengths</div>
+                          {(study.strengths||[]).map((s,i) => <p key={i} style={{ fontSize:13, color:'var(--text-secondary)', lineHeight:1.7, margin:'0 0 4px', paddingLeft:12, borderLeft:'2px solid var(--success-muted)' }}>{s}</p>)}
+                        </div>
+                        <div style={{ marginTop:12 }}>
+                          <div style={{ fontSize:10, fontWeight:700, color:'var(--danger)', textTransform:'uppercase', letterSpacing:'0.05em', marginBottom:6 }}>Weaknesses</div>
+                          {(study.weaknesses||[]).map((w,i) => <p key={i} style={{ fontSize:13, color:'var(--text-secondary)', lineHeight:1.7, margin:'0 0 4px', paddingLeft:12, borderLeft:'2px solid var(--danger-muted)' }}>{w}</p>)}
+                        </div>
+                        <div style={{ marginTop:12, padding:'9px 12px', background:acc+'0D', borderRadius:'var(--radius-sm)', borderLeft:`3px solid ${acc}` }}>
+                          <span style={{ fontSize:10, fontWeight:700, color:acc }}>USE FOR: </span>
+                          <span style={{ fontSize:12.5, color:'var(--text-primary)' }}>{study.useFor}</span>
+                        </div>
+                        <div style={{ marginTop:16, padding:'13px 14px', background:'var(--bg-secondary)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)' }}>
+                          <h4 style={{ margin:'0 0 4px', fontSize:13, fontWeight:700, color:'var(--text-primary)', fontFamily:"'Plus Jakarta Sans',sans-serif" }}>Write your study summary</h4>
+                          <p style={{ margin:'0 0 8px', color:'var(--text-secondary)', fontSize:11.5 }}>Include: context, aim, procedure, results, conclusion, strengths, weaknesses.</p>
+                          <textarea value={studyResponse[study.id]||''} onChange={e => handleStudyResponseUpdate(study.id, e.target.value)} placeholder="Write your response…" className="writeout-ta" />
                           {studyFeedback[study.id] && (
-                            <div style={{ marginTop: 12, color: palette.text, fontSize: 12 }}>
-                              <p style={{ margin: 0, fontWeight: 700, color: palette.text }}>{studyFeedback[study.id].message}</p>
-                              <ul style={{ marginTop: 8, paddingLeft: 20 }}>
-                                {studyFeedback[study.id].data.map(metric => (
-                                  <li key={metric.label} style={{ color: metric.matched ? '#2c7a3f' : '#b2645f', fontSize: 12, lineHeight: 1.45 }}>
-                                    {metric.label}: {metric.matched ? 'Present' : 'Missing'}
-                                  </li>
+                            <div style={{ marginTop:8 }}>
+                              <p style={{ margin:'0 0 5px', fontWeight:700, fontSize:12, color:'var(--text-primary)' }}>{studyFeedback[study.id].message}</p>
+                              <div style={{ display:'flex', flexWrap:'wrap', gap:4 }}>
+                                {studyFeedback[study.id].data.map(m => (
+                                  <span key={m.label} style={{ fontSize:10, padding:'2px 7px', borderRadius:'var(--radius-full)', background: m.matched ? 'var(--success-muted)' : 'var(--danger-muted)', color: m.matched ? 'var(--success)' : 'var(--danger)', fontWeight:600 }}>
+                                    {m.matched ? '✓' : '✗'} {m.label}
+                                  </span>
                                 ))}
-                              </ul>
+                              </div>
                             </div>
                           )}
                         </div>
@@ -1678,33 +2104,46 @@ function App() {
                   </div>
                 );
               })}
+              {filteredStudies.length === 0 && (
+                <div style={{ textAlign:'center', padding:60, color:'var(--text-tertiary)', fontSize:14 }}>
+                  {showRemoved ? 'No removed studies in this approach.' : 'No studies match your search.'}
+                </div>
+              )}
             </div>
-            {filteredStudies.length === 0 && <div style={{ textAlign: "center", color: T.textDim, padding: 70, fontSize: 14 }}>No studies match your search.</div>}
           </div>
         )}
 
-        {/* ══════ REVISION ══════ */}
-        {activeTab === "content" && (
+        {/* ════ REVISION ════ */}
+        {activeTab === 'content' && (
           <div className="fade-in">
-            <div style={{ display: "flex", gap: 8, marginBottom: 22, flexWrap: "wrap" }}>
+            <div style={{ marginBottom:22 }}>
+              <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.4rem', fontWeight:800, marginBottom:3, letterSpacing:'-0.02em' }}>Revision Notes</h1>
+              <p style={{ color:'var(--text-secondary)', fontSize:'0.875rem' }}>Key concepts and theory for each approach</p>
+            </div>
+            <div style={{ display:'flex', gap:8, marginBottom:18, flexWrap:'wrap' }}>
               {Object.keys(contentData).map(t => (
-                <button key={t} onClick={() => { setContentTopic(t); setOpenContentIdx(null); }} style={S.pill(contentTopic === t, topicAccents[t] || T.teal)}>{contentData[t].title}</button>
+                <button key={t} onClick={() => { setContentTopic(t); setOpenContentIdx(null); }}
+                  style={{ padding:'7px 15px', borderRadius:'var(--radius-full)', border:'1.5px solid', borderColor: contentTopic === t ? topicAccents[t] : 'var(--border)', background: contentTopic === t ? topicAccents[t]+'22' : 'var(--bg-card)', color: contentTopic === t ? topicAccents[t] : 'var(--text-secondary)', fontWeight: contentTopic === t ? 700 : 500, fontSize:13, cursor:'pointer', transition:'all 0.15s', textTransform:'capitalize' }}>
+                  {contentData[t].title}
+                </button>
               ))}
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {(contentData[contentTopic]?.sections || []).map((section, idx) => {
+            <div style={{ display:'flex', flexDirection:'column', gap:9 }}>
+              {(contentData[contentTopic]?.sections||[]).map((section, idx) => {
                 const isOpen = openContentIdx === idx;
-                const cc = topicAccents[contentTopic] || T.teal;
+                const cc = topicAccents[contentTopic] || 'var(--accent)';
                 return (
-                  <div key={idx} className="modern-card" style={S.card(isOpen, cc)}>
-                    <div onClick={() => setOpenContentIdx(isOpen ? null : idx)} style={{ padding: "16px 20px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <h3 style={{ margin: 0, fontSize: 16, color: cc, fontFamily: T.heading, fontWeight: 600 }}>{section.heading}</h3>
-                      <span style={{ color: cc, transition: "transform 0.2s", transform: isOpen ? "rotate(180deg)" : "rotate(0)" }}>▼</span>
+                  <div key={idx} style={{ background:'var(--bg-card)', border:`1.5px solid ${isOpen ? cc : 'var(--border)'}`, borderRadius:'var(--radius-md)', overflow:'hidden', boxShadow:'var(--shadow-sm)', transition:'all 0.2s' }}>
+                    <div onClick={() => setOpenContentIdx(isOpen ? null : idx)}
+                      style={{ padding:'14px 16px', cursor:'pointer', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+                      <h3 style={{ margin:0, fontSize:14, fontWeight:600, color: isOpen ? cc : 'var(--text-primary)', fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{section.heading}</h3>
+                      <span style={{ color:cc, transition:'transform 0.2s', transform: isOpen ? 'rotate(180deg)' : 'rotate(0)', display:'inline-block', fontSize:11 }}>▼</span>
                     </div>
                     {isOpen && (
-                      <div style={{ padding: "4px 20px 22px", borderTop: `1px solid ${cc}20` }}>
+                      <div style={{ padding:'2px 16px 18px', borderTop:`1px solid ${cc}20` }}>
                         {section.content.split('\n\n').map((para, pi) => (
-                          <p key={pi} style={{ fontSize: 13.5, color: T.textMuted, lineHeight: 1.8, margin: "12px 0" }} dangerouslySetInnerHTML={{ __html: para.replace(/\*\*([^*]+)\*\*/g, `<strong style="color:${T.text};font-weight:600">$1</strong>`) }} />
+                          <p key={pi} style={{ fontSize:13, color:'var(--text-secondary)', lineHeight:1.8, margin:'11px 0' }}
+                            dangerouslySetInnerHTML={{ __html: para.replace(/\*\*([^*]+)\*\*/g, `<strong style="color:${cc};font-weight:700">$1</strong>`) }} />
                         ))}
                       </div>
                     )}
@@ -1715,72 +2154,79 @@ function App() {
           </div>
         )}
 
-        {/* ══════ RESEARCH METHODS ══════ */}
-        {activeTab === "research" && (
+        {/* ════ METHODS ════ */}
+        {activeTab === 'research' && (
           <div className="fade-in">
-            <div style={{ display: "flex", gap: 6, marginBottom: 22, flexWrap: "wrap" }}>
-              {rmTabs.map(t => (
-                <button key={t} onClick={() => setRmTab(t)} style={S.pill(rmTab === t, rmColors[t])}>{rmLabels[t]}</button>
+            <div style={{ marginBottom:22 }}>
+              <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.4rem', fontWeight:800, marginBottom:3, letterSpacing:'-0.02em' }}>Research Methods</h1>
+              <p style={{ color:'var(--text-secondary)', fontSize:'0.875rem' }}>Methodology, validity, sampling, and ethics</p>
+            </div>
+            <div style={{ display:'flex', gap:8, marginBottom:18, flexWrap:'wrap' }}>
+              {rmTabsList.map(t => (
+                <button key={t} onClick={() => setRmTab(t)}
+                  style={{ padding:'6px 13px', borderRadius:'var(--radius-sm)', border:'1.5px solid', borderColor: rmTab === t ? rmColors2[t] : 'var(--border)', background: rmTab === t ? rmColors2[t]+'22' : 'var(--bg-card)', color: rmTab === t ? rmColors2[t] : 'var(--text-secondary)', fontWeight: rmTab === t ? 700 : 500, fontSize:12.5, cursor:'pointer', transition:'all 0.15s' }}>
+                  {rmLabels2[t]}
+                </button>
               ))}
             </div>
-            {(rmTab === "quantitative" || rmTab === "qualitative") && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {(rmTab === 'quantitative' || rmTab === 'qualitative') && (
+              <div style={{ display:'flex', flexDirection:'column', gap:11 }}>
                 {researchMethods[rmTab].map((m, i) => (
-                  <div key={i} style={S.methodCard(rmColors[rmTab])}>
-                    <h3 style={{ margin: "0 0 12px", fontSize: 16, color: rmColors[rmTab], fontFamily: T.heading }}>{m.name}</h3>
-                    <SField label="Description" color={rmColors[rmTab]} text={m.description} />
-                    <SField label="Strengths" color={T.green} text={m.strengths} />
-                    <SField label="Limitations" color={T.coral} text={m.limitations} />
-                    <SField label="Study Examples" color="#38bdf8" text={m.examples} />
+                  <div key={i} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', padding:17, borderLeft:`4px solid ${rmColors2[rmTab]}`, boxShadow:'var(--shadow-sm)' }}>
+                    <h3 style={{ margin:'0 0 11px', fontSize:15, fontWeight:700, color:rmColors2[rmTab], fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{m.name}</h3>
+                    <SField label="Description"    color={rmColors2[rmTab]}     text={m.description} />
+                    <SField label="Strengths"      color="var(--success)"        text={m.strengths} />
+                    <SField label="Limitations"    color="var(--danger)"         text={m.limitations} />
+                    <SField label="Study Examples" color="#38bdf8"               text={m.examples} />
                   </div>
                 ))}
               </div>
             )}
-            {rmTab === "sampling" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {rmTab === 'sampling' && (
+              <div style={{ display:'flex', flexDirection:'column', gap:11 }}>
                 {researchMethods.sampling.map((m, i) => (
-                  <div key={i} style={S.methodCard('#fbbf24')}>
-                    <h3 style={{ margin: "0 0 12px", fontSize: 16, color: '#fbbf24', fontFamily: T.heading }}>{m.name}</h3>
-                    <SField label="What is it?" color="#fbbf24" text={m.description} />
-                    <SField label="Strengths" color={T.green} text={m.strengths} />
-                    <SField label="Limitations" color={T.coral} text={m.limitations} />
-                    <SField label="Study Examples" color="#38bdf8" text={m.examples} />
+                  <div key={i} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', padding:17, borderLeft:`4px solid ${rmColors2.sampling}`, boxShadow:'var(--shadow-sm)' }}>
+                    <h3 style={{ margin:'0 0 11px', fontSize:15, fontWeight:700, color:rmColors2.sampling, fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{m.name}</h3>
+                    <SField label="What is it?"    color={rmColors2.sampling}   text={m.description} />
+                    <SField label="Strengths"      color="var(--success)"        text={m.strengths} />
+                    <SField label="Limitations"    color="var(--danger)"         text={m.limitations} />
+                    <SField label="Study Examples" color="#38bdf8"               text={m.examples} />
                   </div>
                 ))}
               </div>
             )}
-            {rmTab === "validity" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {rmTab === 'validity' && (
+              <div style={{ display:'flex', flexDirection:'column', gap:11 }}>
                 {researchMethods.validity.map((m, i) => (
-                  <div key={i} style={S.methodCard(T.pink)}>
-                    <h3 style={{ margin: "0 0 12px", fontSize: 16, color: T.pink, fontFamily: T.heading }}>{m.name}</h3>
-                    <SField label="Definition" color={T.pink} text={m.description} />
-                    <SField label="How to achieve" color={T.green} text={m.strengths} />
-                    <SField label="Challenges" color={T.coral} text={m.limitations} />
-                    <SField label="Study Examples" color="#38bdf8" text={m.examples} />
+                  <div key={i} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', padding:17, borderLeft:`4px solid ${rmColors2.validity}`, boxShadow:'var(--shadow-sm)' }}>
+                    <h3 style={{ margin:'0 0 11px', fontSize:15, fontWeight:700, color:rmColors2.validity, fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{m.name}</h3>
+                    <SField label="Definition"     color={rmColors2.validity}   text={m.description} />
+                    <SField label="How to achieve" color="var(--success)"        text={m.strengths} />
+                    <SField label="Challenges"     color="var(--danger)"         text={m.limitations} />
+                    <SField label="Study Examples" color="#38bdf8"               text={m.examples} />
                   </div>
                 ))}
               </div>
             )}
-            {rmTab === "ethics" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            {rmTab === 'ethics' && (
+              <div style={{ display:'flex', flexDirection:'column', gap:11 }}>
                 {researchMethods.ethics.map((m, i) => (
-                  <div key={i} style={S.methodCard(T.coral)}>
-                    <h3 style={{ margin: "0 0 12px", fontSize: 16, color: T.coral, fontFamily: T.heading }}>{m.name}</h3>
-                    <SField label="What is it?" color={T.coral} text={m.description} />
-                    <SField label="Why it matters" color={T.green} text={m.strengths} />
-                    <SField label="Challenges" color="#fbbf24" text={m.limitations} />
-                    <SField label="Study Examples" color="#38bdf8" text={m.examples} />
+                  <div key={i} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', padding:17, borderLeft:`4px solid ${rmColors2.ethics}`, boxShadow:'var(--shadow-sm)' }}>
+                    <h3 style={{ margin:'0 0 11px', fontSize:15, fontWeight:700, color:rmColors2.ethics, fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{m.name}</h3>
+                    <SField label="What is it?"    color={rmColors2.ethics}     text={m.description} />
+                    <SField label="Why it matters" color="var(--success)"        text={m.strengths} />
+                    <SField label="Challenges"     color="var(--warning)"        text={m.limitations} />
+                    <SField label="Study Examples" color="#38bdf8"               text={m.examples} />
                   </div>
                 ))}
               </div>
             )}
-            {rmTab === "keyTerms" && (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(290px,1fr))", gap: 10 }}>
+            {rmTab === 'keyTerms' && (
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(270px,1fr))', gap:9 }}>
                 {researchMethods.keyTerms.map((kt, i) => (
-                  <div key={i} style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 12, padding: 16 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: '#38bdf8', marginBottom: 6, fontFamily: T.body }}>{kt.term}</div>
-                    <div style={{ fontSize: 12.5, color: T.textMuted, lineHeight: 1.65 }}>{kt.definition}</div>
+                  <div key={i} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', padding:15, boxShadow:'var(--shadow-sm)' }}>
+                    <div style={{ fontSize:12, fontWeight:700, color:'#38bdf8', marginBottom:5 }}>{kt.term}</div>
+                    <div style={{ fontSize:12.5, color:'var(--text-secondary)', lineHeight:1.65 }}>{kt.definition}</div>
                   </div>
                 ))}
               </div>
@@ -1788,20 +2234,32 @@ function App() {
           </div>
         )}
 
-        {/* ══════ ESSAYS ══════ */}
-        {activeTab === "essays" && (
+        {/* ════ ESSAYS ════ */}
+        {activeTab === 'essays' && (
           <div className="fade-in">
-            <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 14, padding: 24, marginBottom: 22 }}>
-              <h2 style={{ margin: "0 0 18px", fontSize: 18, color: T.pink, fontFamily: T.heading }}>Add Essay / SAQ</h2>
-              <div style={{ display: "flex", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
-                <select value={essayForm.type} onChange={e => setEssayForm(f => ({ ...f, type: e.target.value }))} style={{ ...S.input, cursor: "pointer" }}><option>ERQ</option><option>SAQ</option></select>
-                <input placeholder="Question / title…" value={essayForm.question} onChange={e => setEssayForm(f => ({ ...f, question: e.target.value }))} style={{ ...S.input, flex: 1, minWidth: 220 }} />
-              </div>
-              <textarea placeholder="Paste your essay / answer here…" value={essayForm.answer} onChange={e => setEssayForm(f => ({ ...f, answer: e.target.value }))} rows={8} style={{ ...S.input, width: "100%", resize: "vertical", boxSizing: "border-box", lineHeight: 1.7 }} />
-              <button onClick={() => { if (essayForm.question.trim()) { setEssays(es => [...es, { ...essayForm, id: Date.now(), date: new Date().toLocaleDateString() }]); setEssayForm({ type: "ERQ", question: "", answer: "" }); } }} style={{ marginTop: 12, padding: "10px 22px", background: T.pink, border: "none", borderRadius: 10, color: "#000", fontSize: 13, fontFamily: T.body, fontWeight: 700, cursor: "pointer" }}>Save</button>
+            <div style={{ marginBottom:22 }}>
+              <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.4rem', fontWeight:800, marginBottom:3, letterSpacing:'-0.02em' }}>Essays & SAQs</h1>
+              <p style={{ color:'var(--text-secondary)', fontSize:'0.875rem' }}>Save and review your practice answers</p>
             </div>
-            {essays.length === 0 && <div style={{ textAlign: "center", color: T.textDim, padding: 70, fontFamily: T.body }}>No essays yet — add one above.</div>}
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-lg)', padding:'18px 20px', marginBottom:18, boxShadow:'var(--shadow-sm)' }}>
+              <h2 style={{ margin:'0 0 14px', fontSize:15, fontWeight:700, color:'var(--text-primary)', fontFamily:"'Plus Jakarta Sans',sans-serif" }}>Add Essay / SAQ</h2>
+              <div style={{ display:'flex', gap:9, marginBottom:10, flexWrap:'wrap' }}>
+                <select value={essayForm.type} onChange={e => setEssayForm(f => ({...f, type: e.target.value}))}
+                  style={{ padding:'8px 11px', background:'var(--bg-input)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-primary)', fontSize:13, cursor:'pointer' }}>
+                  <option>ERQ</option><option>SAQ</option>
+                </select>
+                <input placeholder="Question / title…" value={essayForm.question} onChange={e => setEssayForm(f => ({...f, question: e.target.value}))}
+                  style={{ flex:1, minWidth:180, padding:'8px 11px', background:'var(--bg-input)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-primary)', fontSize:13, outline:'none' }} />
+              </div>
+              <textarea placeholder="Paste your essay / answer here…" value={essayForm.answer} onChange={e => setEssayForm(f => ({...f, answer: e.target.value}))} rows={7}
+                style={{ width:'100%', padding:'9px 11px', background:'var(--bg-input)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-primary)', fontSize:13, resize:'vertical', outline:'none', lineHeight:1.7 }} />
+              <button onClick={() => { if (essayForm.question.trim()) { setEssays(es => [...es, {...essayForm, id:Date.now(), date:new Date().toLocaleDateString()}]); setEssayForm({type:'ERQ',question:'',answer:''}); }}}
+                style={{ marginTop:9, padding:'8px 20px', background:'var(--accent)', border:'none', borderRadius:'var(--radius-sm)', color:'var(--text-inverse)', fontSize:13, fontWeight:700, cursor:'pointer', fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
+                Save
+              </button>
+            </div>
+            {essays.length === 0 && <div style={{ textAlign:'center', color:'var(--text-tertiary)', padding:60, fontSize:14 }}>No essays yet — add one above.</div>}
+            <div style={{ display:'flex', flexDirection:'column', gap:9 }}>
               {[...essays].reverse().map(essay => (
                 <EssayCard key={essay.id} essay={essay} onDelete={() => setEssays(es => es.filter(e => e.id !== essay.id))} />
               ))}
@@ -1809,147 +2267,151 @@ function App() {
           </div>
         )}
 
-        {/* ══════ GAMES ══════ */}
-        {activeTab === "game" && (
+        {/* ════ GAMES ════ */}
+        {activeTab === 'game' && (
           <div className="fade-in">
-            {gameState.mode === "menu" ? (
-              <div style={{ textAlign: "center", padding: "40px 0" }}>
-                <h2 style={{ fontSize: 32, margin: "0 0 6px", fontFamily: T.heading, background: `linear-gradient(135deg, ${T.amber}, ${T.pink}, ${T.purple})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Study Games</h2>
-                <p style={{ color: T.textMuted, marginBottom: 36, fontSize: 13 }}>Choose your challenge — {allStudies.length} studies &amp; {allKeyTerms.length} key terms</p>
-                <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap" }}>
+
+            {gameState.mode === 'menu' && (
+              <div>
+                <div style={{ marginBottom:22 }}>
+                  <h1 style={{ fontFamily:"'Plus Jakarta Sans',sans-serif", fontSize:'1.4rem', fontWeight:800, marginBottom:3, letterSpacing:'-0.02em' }}>Study Games</h1>
+                  <p style={{ color:'var(--text-secondary)', fontSize:'0.875rem' }}>{activeStudies.length} studies · {allKeyTerms.length} key terms</p>
+                </div>
+                <GameScopeFilter gameFilter={gameFilter} setGameFilter={setGameFilter} allStudies={allStudies} removedIds={removedStudies} />
+                <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(170px,1fr))', gap:11 }}>
                   {[
-                    { title: "🧠 Name → Result", desc: "Identify the correct results from a study name", mode: "recall", color: T.purple },
-                    { title: "🔗 Result → Study", desc: "Match results to the study that produced them", mode: "match", color: T.pink },
-                    { title: "📖 Content Quiz", desc: "Test your syllabus content knowledge", mode: "content", color: T.teal },
-                    { title: "📝 Definitions", desc: "Match key terms to their definitions", mode: "definitions", color: T.amber },
-                    { title: "🃏 Flashcards", desc: "Flip through study cards at your own pace", mode: "flashcards", color: T.green },
+                    {title:'Name → Result',  desc:'Given a study name, pick the correct results',        mode:'recall',      icon:'🧠', color:'#a78bfa'},
+                    {title:'Result → Study', desc:'Given results, identify the study',                   mode:'match',       icon:'🔗', color:'#fb7185'},
+                    {title:'Content Quiz',   desc:'Test your syllabus knowledge',                        mode:'content',     icon:'📖', color:'#5eead4'},
+                    {title:'Definitions',    desc:'Match key terms to definitions',                      mode:'definitions', icon:'📝', color:'#fbbf24'},
+                    {title:'Flashcards',     desc:'Flip through study cards',                            mode:'flashcards',  icon:'🃏', color:'#38bdf8'},
+                    {title:'Write-Out',      desc:'Write all 7 components from memory',                  mode:'writeout',    icon:'✍️', color:'#f97316'},
                   ].map(g => (
-                    <div key={g.mode} onClick={() => startGame(g.mode)} style={{ width: 165, background: `linear-gradient(145deg, ${T.surface}, ${g.color}08)`, border: `1.5px solid ${g.color}30`, borderRadius: 16, padding: "22px 16px", cursor: "pointer", textAlign: "center", transition: "all 0.25s" }}
-                      onMouseEnter={e => { e.currentTarget.style.borderColor = g.color; e.currentTarget.style.boxShadow = `0 6px 30px ${g.color}20`; e.currentTarget.style.transform = "translateY(-3px)"; }}
-                      onMouseLeave={e => { e.currentTarget.style.borderColor = g.color + '30'; e.currentTarget.style.boxShadow = "none"; e.currentTarget.style.transform = "translateY(0)"; }}>
-                      <div style={{ fontSize: 30, marginBottom: 8 }}>{g.title.slice(0, 2)}</div>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: g.color, marginBottom: 6, fontFamily: T.body }}>{g.title.slice(2)}</div>
-                      <div style={{ fontSize: 11, color: T.textMuted, lineHeight: 1.5 }}>{g.desc}</div>
+                    <div key={g.mode} onClick={() => startGame(g.mode)}
+                      style={{ background:'var(--bg-card)', border:`1.5px solid ${g.color}28`, borderRadius:'var(--radius-md)', padding:'18px 14px', cursor:'pointer', textAlign:'center', transition:'all 0.2s', boxShadow:'var(--shadow-sm)' }}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor=g.color; e.currentTarget.style.boxShadow=`0 4px 20px ${g.color}25`; e.currentTarget.style.transform='translateY(-2px)'; }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor=g.color+'28'; e.currentTarget.style.boxShadow='var(--shadow-sm)'; e.currentTarget.style.transform='translateY(0)'; }}>
+                      <div style={{ fontSize:26, marginBottom:7 }}>{g.icon}</div>
+                      <div style={{ fontSize:13, fontWeight:700, color:g.color, marginBottom:5, fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{g.title}</div>
+                      <div style={{ fontSize:11, color:'var(--text-tertiary)', lineHeight:1.5 }}>{g.desc}</div>
                     </div>
                   ))}
                 </div>
               </div>
-            ) : gameState.mode === "flashcards" ? (
-              <div style={{ maxWidth: 680, margin: "0 auto" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-                  <span style={{ fontSize: 13, color: T.textMuted }}>Card {flashcardIdx + 1} / {flashcardPool.length}</span>
-                  <button onClick={() => setGameState(g => ({ ...g, mode: "menu" }))} style={{ padding: "7px 16px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 8, color: T.textMuted, cursor: "pointer", fontSize: 12, fontFamily: T.body }}>← Back</button>
+            )}
+
+            {gameState.mode === 'writeout' && (
+              <WriteOutMode studyPool={getGamePool()} onBack={() => setGameState(g => ({...g, mode:'menu'}))} />
+            )}
+
+            {gameState.mode === 'flashcards' && (
+              <div style={{ maxWidth:680, margin:'0 auto' }}>
+                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
+                  <span style={{ fontSize:13, color:'var(--text-secondary)' }}>Card {flashcardIdx+1} / {flashcardPool.length}</span>
+                  <button onClick={() => setGameState(g => ({...g, mode:'menu'}))}
+                    style={{ padding:'7px 14px', background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-secondary)', cursor:'pointer', fontSize:12 }}>
+                    ← Back
+                  </button>
                 </div>
                 {flashcardPool.length > 0 && (
-                  <div onClick={() => setFlashcardFlipped(f => !f)} style={{ background: flashcardFlipped ? `${T.green}08` : T.surface, border: `1.5px solid ${flashcardFlipped ? T.green + '50' : T.border}`, borderRadius: 18, padding: 32, minHeight: 260, cursor: "pointer", transition: "all 0.3s", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                  <div onClick={() => setFlashcardFlipped(f => !f)}
+                    style={{ background: flashcardFlipped ? 'var(--success-muted)' : 'var(--bg-card)', border:`1.5px solid ${flashcardFlipped ? 'var(--success)' : 'var(--border)'}`, borderRadius:'var(--radius-lg)', padding:30, minHeight:250, cursor:'pointer', transition:'all 0.3s', display:'flex', flexDirection:'column', justifyContent:'center', boxShadow:'var(--shadow-md)' }}>
                     {!flashcardFlipped ? (
-                      <div style={{ textAlign: "center" }}>
-                        <div style={{ fontSize: 10, fontFamily: T.body, fontWeight: 700, color: T.green, textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Study Name</div>
-                        <h2 style={{ fontSize: 22, color: T.text, margin: "0 0 14px", lineHeight: 1.4, fontFamily: T.heading }}>{flashcardPool[flashcardIdx]?.name}</h2>
-                        <span style={{ fontSize: 11, color: T.textDim, background: `${T.green}10`, padding: "4px 10px", borderRadius: 6 }}>{flashcardPool[flashcardIdx]?.topic}</span>
-                        <div style={{ fontSize: 12, color: T.textDim, marginTop: 24 }}>tap to reveal →</div>
+                      <div style={{ textAlign:'center' }}>
+                        <div style={{ fontSize:10, fontWeight:700, color:'var(--success)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Study Name</div>
+                        <h2 style={{ fontSize:19, color:'var(--text-primary)', margin:'0 0 12px', lineHeight:1.4, fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{flashcardPool[flashcardIdx]?.name}</h2>
+                        <span style={{ fontSize:11, color:'var(--text-tertiary)', background:'var(--bg-secondary)', padding:'3px 9px', borderRadius:5 }}>{flashcardPool[flashcardIdx]?.topic}</span>
+                        <div style={{ fontSize:11, color:'var(--text-tertiary)', marginTop:22 }}>tap to reveal →</div>
                       </div>
                     ) : (
                       <div>
-                        <div style={{ fontSize: 10, fontFamily: T.body, fontWeight: 700, color: T.green, textTransform: "uppercase", letterSpacing: 2, marginBottom: 14 }}>Key Details</div>
-                        <SField label="Aim" color={T.green} text={flashcardPool[flashcardIdx]?.aim} />
-                        <SField label="Results" color={T.green} text={flashcardPool[flashcardIdx]?.results} />
-                        <SField label="Conclusion" color={T.green} text={flashcardPool[flashcardIdx]?.conclusion} />
+                        <div style={{ fontSize:10, fontWeight:700, color:'var(--success)', textTransform:'uppercase', letterSpacing:'0.08em', marginBottom:12 }}>Key Details</div>
+                        <SField label="Aim"        color="var(--success)" text={flashcardPool[flashcardIdx]?.aim} />
+                        <SField label="Results"    color="var(--success)" text={flashcardPool[flashcardIdx]?.results} />
+                        <SField label="Conclusion" color="var(--success)" text={flashcardPool[flashcardIdx]?.conclusion} />
                       </div>
                     )}
                   </div>
                 )}
-                <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 18 }}>
-                  <button disabled={flashcardIdx === 0} onClick={() => { setFlashcardIdx(i => i - 1); setFlashcardFlipped(false); }} style={{ padding: "10px 22px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 10, color: flashcardIdx === 0 ? T.textDim : T.text, cursor: flashcardIdx === 0 ? "default" : "pointer", fontSize: 13, fontFamily: T.body }}>← Prev</button>
-                  <button onClick={() => { setFlashcardPool(p => [...p].sort(() => 0.5 - Math.random())); setFlashcardIdx(0); setFlashcardFlipped(false); }} style={{ padding: "10px 22px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 10, color: T.purple, cursor: "pointer", fontSize: 13, fontFamily: T.body }}>🔀 Shuffle</button>
-                  <button disabled={flashcardIdx >= flashcardPool.length - 1} onClick={() => { setFlashcardIdx(i => i + 1); setFlashcardFlipped(false); }} style={{ padding: "10px 22px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 10, color: flashcardIdx >= flashcardPool.length - 1 ? T.textDim : T.text, cursor: flashcardIdx >= flashcardPool.length - 1 ? "default" : "pointer", fontSize: 13, fontFamily: T.body }}>Next →</button>
+                <div style={{ display:'flex', gap:9, justifyContent:'center', marginTop:16 }}>
+                  <button disabled={flashcardIdx===0} onClick={() => { setFlashcardIdx(i => i-1); setFlashcardFlipped(false); }}
+                    style={{ padding:'9px 20px', background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color: flashcardIdx===0 ? 'var(--text-muted)' : 'var(--text-primary)', cursor: flashcardIdx===0 ? 'default' : 'pointer', fontSize:13 }}>
+                    ← Prev
+                  </button>
+                  <button onClick={() => { setFlashcardPool(p => [...p].sort(()=>0.5-Math.random())); setFlashcardIdx(0); setFlashcardFlipped(false); }}
+                    style={{ padding:'9px 20px', background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--accent)', cursor:'pointer', fontSize:13 }}>
+                    🔀 Shuffle
+                  </button>
+                  <button disabled={flashcardIdx>=flashcardPool.length-1} onClick={() => { setFlashcardIdx(i => i+1); setFlashcardFlipped(false); }}
+                    style={{ padding:'9px 20px', background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color: flashcardIdx>=flashcardPool.length-1 ? 'var(--text-muted)' : 'var(--text-primary)', cursor: flashcardIdx>=flashcardPool.length-1 ? 'default' : 'pointer', fontSize:13 }}>
+                    Next →
+                  </button>
                 </div>
               </div>
-            ) : (
-              <div style={{ maxWidth: 680, margin: "0 auto" }}>
-                <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 22, flexWrap: "wrap" }}>
-                  {[{ l: "Score", v: gameState.score, c: T.purple }, { l: "Streak", v: `🔥 ${gameState.streak}`, c: T.amber }, { l: "Correct", v: `${gameState.correct}/${gameState.total}`, c: T.green }].map((b, i) => (
-                    <div key={i} style={{ background: T.surface, border: `1px solid ${b.c}25`, borderRadius: 10, padding: "8px 16px", textAlign: "center" }}>
-                      <div style={{ fontSize: 18, fontWeight: 700, color: b.c, fontFamily: T.body }}>{b.v}</div>
-                      <div style={{ fontSize: 10, color: T.textDim, textTransform: "uppercase", letterSpacing: 1 }}>{b.l}</div>
+            )}
+
+            {!['menu','flashcards','writeout'].includes(gameState.mode) && gameState.current && (
+              <div style={{ maxWidth:680, margin:'0 auto' }}>
+                <div style={{ display:'flex', gap:9, justifyContent:'center', marginBottom:18, flexWrap:'wrap' }}>
+                  {[{l:'Score',v:gameState.score,c:'#a78bfa'},{l:'Streak',v:`\ud83d\udd25 ${gameState.streak}`,c:'#fbbf24'},{l:'Correct',v:`${gameState.correct}/${gameState.total}`,c:'var(--success)'}].map((b,i) => (
+                    <div key={i} style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', padding:'7px 14px', textAlign:'center', minWidth:68, boxShadow:'var(--shadow-sm)' }}>
+                      <div style={{ fontSize:17, fontWeight:800, color:b.c, fontFamily:"'Plus Jakarta Sans',sans-serif" }}>{b.v}</div>
+                      <div style={{ fontSize:10, color:'var(--text-tertiary)', textTransform:'uppercase', letterSpacing:'0.06em' }}>{b.l}</div>
                     </div>
                   ))}
-                  <button onClick={() => setGameState(g => ({ ...g, mode: "menu" }))} style={{ padding: "8px 16px", background: T.surface, border: `1px solid ${T.border}`, borderRadius: 10, color: T.textMuted, cursor: "pointer", fontSize: 12, fontFamily: T.body }}>← Menu</button>
+                  <button onClick={() => setGameState(g => ({...g, mode:'menu'}))}
+                    style={{ padding:'7px 14px', background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-sm)', color:'var(--text-secondary)', cursor:'pointer', fontSize:12, alignSelf:'center' }}>
+                    ← Menu
+                  </button>
                 </div>
-                <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 16, padding: 26, marginBottom: 16 }}>
-                  <div style={{ fontSize: 10, fontFamily: T.body, fontWeight: 700, letterSpacing: 2, color: T.textDim, marginBottom: 10, textTransform: "uppercase" }}>
-                    {gameState.mode === "recall" ? "What are the results?" : gameState.mode === "match" ? "Which study?" : gameState.mode === "definitions" ? "Key Terms Quiz" : "Content Quiz"}
+                <div style={{ background:'var(--bg-card)', border:'1px solid var(--border)', borderRadius:'var(--radius-md)', padding:'20px 22px', marginBottom:12, boxShadow:'var(--shadow-sm)' }}>
+                  <div style={{ fontSize:10, fontWeight:700, letterSpacing:'0.08em', color:'var(--text-tertiary)', marginBottom:9, textTransform:'uppercase' }}>
+                    {gameState.mode==='recall' ? 'What are the results of this study?' : gameState.mode==='match' ? 'Which study produced these results?' : gameState.mode==='definitions' ? 'Key Terms Quiz' : 'Content Quiz'}
                   </div>
-                  <p style={{ fontSize: 15, lineHeight: 1.75, color: T.text, margin: 0, fontFamily: T.body }}>{gameState.current?.prompt}</p>
+                  <p style={{ fontSize:14, lineHeight:1.75, color:'var(--text-primary)', margin:0 }}>{gameState.current?.prompt}</p>
                 </div>
-                <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+                <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
                   {gameState.current?.options.map((opt, i) => {
                     const isCorrect = opt === gameState.current.answer;
                     const isSelected = opt === gameState.answered;
-                    let bg = T.surface, border = T.border, color = T.text;
+                    let bg = 'var(--bg-card)', border = 'var(--border)', color = 'var(--text-primary)';
                     if (gameState.answered !== null) {
-                      if (isCorrect) { bg = `${T.green}15`; border = T.green; color = '#bbf7d0'; }
-                      else if (isSelected) { bg = `${T.coral}15`; border = T.coral; color = '#fecaca'; }
-                      else { bg = T.bg; color = T.textDim; border = T.border; }
+                      if (isCorrect)       { bg='var(--success-muted)'; border='var(--success)'; color='var(--success)'; }
+                      else if (isSelected) { bg='var(--danger-muted)';  border='var(--danger)';  color='var(--danger)'; }
+                      else                 { bg='var(--bg-secondary)';  color='var(--text-tertiary)'; }
                     }
                     return (
-                      <button key={i} onClick={() => handleAnswer(opt)} disabled={gameState.answered !== null} style={{ padding: "14px 18px", background: bg, border: `1.5px solid ${border}`, borderRadius: 12, color, cursor: gameState.answered !== null ? "default" : "pointer", fontSize: 13, fontFamily: T.body, textAlign: "left", lineHeight: 1.6, transition: "all 0.2s" }}>
-                        <span style={{ fontWeight: 700, marginRight: 8, color: gameState.answered !== null ? color : T.textDim }}>{String.fromCharCode(65 + i)}.</span>{opt}
+                      <button key={i} onClick={() => handleAnswer(opt)} disabled={gameState.answered !== null}
+                        style={{ padding:'11px 15px', background:bg, border:`1.5px solid ${border}`, borderRadius:'var(--radius-sm)', color, cursor: gameState.answered!==null ? 'default' : 'pointer', fontSize:13, textAlign:'left', lineHeight:1.6, transition:'all 0.2s', boxShadow:'var(--shadow-sm)' }}>
+                        <span style={{ fontWeight:700, marginRight:7, color: gameState.answered!==null ? color : 'var(--text-tertiary)' }}>{String.fromCharCode(65+i)}.</span>{opt}
                       </button>
                     );
                   })}
                 </div>
                 {gameState.answered !== null && (
-                  <div style={{ marginTop: 18, textAlign: "center" }}>
-                    <div style={{ marginBottom: 12, padding: "12px 18px", background: gameState.answered === gameState.current.answer ? `${T.green}15` : `${T.coral}15`, border: `1px solid ${gameState.answered === gameState.current.answer ? T.green : T.coral}40`, borderRadius: 10, color: gameState.answered === gameState.current.answer ? T.green : T.coral, fontFamily: T.body, fontWeight: 700, fontSize: 14 }}>
-                      {gameState.answered === gameState.current.answer ? `✓ Correct! +${10 + Math.max(0, gameState.streak - 1) * 2} pts` : `✗ Wrong`}
+                  <div style={{ marginTop:14, textAlign:'center' }}>
+                    <div style={{ marginBottom:11, padding:'10px 15px', background: gameState.answered===gameState.current.answer ? 'var(--success-muted)' : 'var(--danger-muted)', border:`1px solid ${gameState.answered===gameState.current.answer ? 'var(--success)' : 'var(--danger)'}`, borderRadius:'var(--radius-sm)', color: gameState.answered===gameState.current.answer ? 'var(--success)' : 'var(--danger)', fontWeight:700, fontSize:14 }}>
+                      {gameState.answered===gameState.current.answer ? `\u2713 Correct! +${10+Math.max(0,gameState.streak-1)*2} pts` : '\u2717 Incorrect'}
                     </div>
-                    <button onClick={nextQuestion} style={{ padding: "12px 28px", background: `linear-gradient(135deg, ${T.purple}, ${T.pink})`, border: "none", borderRadius: 12, color: "#fff", fontSize: 14, fontFamily: T.body, fontWeight: 700, cursor: "pointer", boxShadow: `0 4px 16px ${T.purple}30` }}>Next Question →</button>
+                    <button onClick={nextQuestion}
+                      style={{ padding:'10px 26px', background:'var(--accent)', border:'none', borderRadius:'var(--radius-md)', color:'var(--text-inverse)', fontSize:14, fontWeight:700, cursor:'pointer', boxShadow:'var(--shadow-md)', fontFamily:"'Plus Jakarta Sans',sans-serif" }}>
+                      Next Question \u2192
+                    </button>
                   </div>
                 )}
               </div>
             )}
+
           </div>
         )}
-      </div>
+
+      </main>
     </div>
   );
 }
 
-// ── HELPERS ──────────────────────────────────────────────────
-function SField({ label, color, text }) {
-  if (!text) return null;
-  return (
-    <div style={{ marginTop: 14 }}>
-      <span style={{ fontSize: 11, fontFamily: T.body, fontWeight: 700, color, textTransform: "uppercase", letterSpacing: 0.8 }}>{label}</span>
-      <p style={{ margin: "5px 0 0", fontSize: 13, fontFamily: T.body, color: T.textMuted, lineHeight: 1.7 }}>{text}</p>
-    </div>
-  );
-}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
 
-function EssayCard({ essay, onDelete }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: 12, overflow: "hidden" }}>
-      <div onClick={() => setOpen(o => !o)} style={{ padding: "14px 18px", display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ padding: "3px 8px", background: essay.type === "ERQ" ? `${T.pink}18` : `${T.purple}18`, border: `1px solid ${essay.type === "ERQ" ? T.pink : T.purple}40`, borderRadius: 5, fontSize: 10, fontWeight: 700, color: essay.type === "ERQ" ? T.pink : T.purple }}>{essay.type}</span>
-          <span style={{ fontSize: 13, color: T.text }}>{essay.question}</span>
-        </div>
-        <span style={{ color: T.textDim, fontSize: 12, transition: "transform 0.2s", transform: open ? "rotate(180deg)" : "rotate(0)" }}>▼</span>
-      </div>
-      {open && (
-        <div style={{ padding: "0 18px 18px", borderTop: `1px solid ${T.border}` }}>
-          <pre style={{ margin: "14px 0 0", fontSize: 13, fontFamily: T.heading, color: T.textMuted, lineHeight: 1.85, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{essay.answer || <span style={{ color: T.textDim }}>No answer saved.</span>}</pre>
-          <button onClick={onDelete} style={{ marginTop: 14, padding: "6px 14px", background: "transparent", border: `1px solid ${T.coral}40`, borderRadius: 6, color: T.coral, cursor: "pointer", fontSize: 11, fontFamily: T.body }}>Delete</button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
 </script>
 </body>
 </html>
